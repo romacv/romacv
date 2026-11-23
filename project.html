@@ -160,6 +160,10 @@
                     if (project.link.startsWith('https://t.me/')) {
                         link.className = 'project-action';
                         link.textContent = 'Open in Telegram';
+                    } else if (project.link.endsWith('.dmg')) {
+                        link.className = 'project-action';
+                        link.textContent = 'Download for Mac';
+                        link.removeAttribute('target');
                     } else {
                         const linkImg = document.createElement('img');
                         const isGitHub = project.link.includes('github.com');

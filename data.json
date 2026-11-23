@@ -1,5 +1,15 @@
 {
     "2026": {
+        "bettermonitor": {
+            "title": "Better Monitor",
+            "kind": "own",
+            "desc": "Better Monitor makes an external monitor feel like the Mac's built-in display, from the menu bar. It sets the monitor's hardware brightness over the display cable with DDC/CI and can follow the built-in display's brightness, turns on Retina (HiDPI) sharpness where macOS does not offer it, and brings the same scale steps from Larger to More space with a color profile picker. Free, with no account, no network requests and no analytics, in English and Russian. A notarized download for macOS 15 or later.",
+            "link": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
+            "platforms": "Mac menu bar",
+            "stack": "Swift 6, SwiftUI, own MonitorKit Swift package, DDC/CI over IOAVService, CGVirtualDisplay for HiDPI modes, ColorSync, Core Graphics display modes, 54 tests",
+            "myApp": 1,
+            "img": "better-monitor"
+        },
         "telegramcheckers": {
             "title": "Telegram Checkers",
             "kind": "own",
@@ -17,7 +27,7 @@
             "link": "https://apps.apple.com/app/id6776119510",
             "platforms": "iPhone, iPad, Mac, Apple Watch",
             "stack": "Swift 6, one shared Swift package for three apps and two extensions, GRDB, CloudKit sync through the user's own iCloud, Vision, Foundation Models, MLX, ScreenCaptureKit, 2,800+ tests",
-            "myApp": 1,
+            "myApp": 2,
             "img": "cloudshots"
         },
         "marcus": {
@@ -48,7 +58,7 @@
             "link": "https://apps.apple.com/app/id6756629270",
             "platforms": "iPhone, Apple Watch",
             "stack": "SwiftUI, HealthKit, WatchConnectivity, WidgetKit, Swift Charts, background tasks",
-            "myApp": 3,
+            "myApp": 4,
             "privacy": "/projects/nostress/privacy",
             "img": "nostress",
             "page": "/projects/nostress"
@@ -60,7 +70,7 @@
             "link": "https://apps.apple.com/app/id6755351989",
             "platforms": "iPhone",
             "stack": "SwiftUI, WidgetKit, StoreKit",
-            "myApp": 8,
+            "myApp": 9,
             "img": "currency",
             "page": "/projects/currency",
             "privacy": "/projects/currency/privacy"
@@ -72,7 +82,7 @@
             "link": "https://apps.apple.com/app/id6817585929",
             "platforms": "iPhone",
             "stack": "Swift 6, Translation, MLX local models, Speech, Vision, WidgetKit, App Intents",
-            "myApp": 5,
+            "myApp": 6,
             "img": "glossmi",
             "page": "/projects/glossmi",
             "privacy": "/projects/glossmi/privacy"
@@ -84,7 +94,7 @@
             "link": "https://apps.apple.com/app/id6817015127",
             "platforms": "iPhone, Apple Watch",
             "stack": "Swift 6, SwiftData, PassKit, VisionKit, WidgetKit, Core Spotlight, App Intents, Firebase Functions",
-            "myApp": 6,
+            "myApp": 7,
             "img": "cardmi",
             "page": "https://cardmi-app.web.app",
             "privacy": "https://cardmi-app.web.app/privacy"
@@ -109,7 +119,7 @@
             "link": "https://apps.apple.com/app/id6757597561",
             "platforms": "Mac menu bar, iPhone",
             "stack": "SwiftUI, AppKit, WidgetKit, two shared Swift packages, Keychain",
-            "myApp": 9,
+            "myApp": 10,
             "img": "usagebattery",
             "page": "/projects/usage-battery",
             "privacy": "/projects/usage-battery/privacy"
@@ -121,7 +131,7 @@
             "link": "https://apps.apple.com/app/id6770034829",
             "platforms": "iPhone",
             "stack": "SwiftUI, Core Image, Vision, VisionKit, SwiftData, Foundation Models, 360+ tests",
-            "myApp": 2,
+            "myApp": 3,
             "img": "pixero",
             "page": "/projects/pixero",
             "privacy": "/projects/pixero/privacy"
@@ -133,7 +143,7 @@
             "link": "https://apps.apple.com/app/id6746938495",
             "platforms": "iPhone, iPad",
             "stack": "SwiftUI, Firebase AI, Firestore, Lottie, Swift Charts",
-            "myApp": 10,
+            "myApp": 11,
             "img": "mathpanda",
             "page": "/projects/math-games",
             "privacy": "https://math-panda-ai.web.app/privacy"
@@ -145,7 +155,7 @@
             "link": "https://apps.apple.com/app/id6815288215",
             "platforms": "iPhone",
             "stack": "Swift 6, AVFoundation, SwiftData, Swift Charts, App Intents",
-            "myApp": 7,
+            "myApp": 8,
             "img": "sleeptrack",
             "page": "/projects/sleeptracker",
             "privacy": "/projects/sleeptracker/privacy"
@@ -159,7 +169,7 @@
             "link": "https://apps.apple.com/app/id6815216632",
             "platforms": "iPhone",
             "stack": "Swift 6, VisionKit, Vision, PDFKit, PencilKit, SwiftData, CloudKit, Foundation Models",
-            "myApp": 4,
+            "myApp": 5,
             "img": "docuclean",
             "page": "/projects/docuclean",
             "privacy": "/projects/docuclean/privacy"
