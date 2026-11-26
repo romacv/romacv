@@ -22,7 +22,7 @@ const KIND_FILTERS = {
     fulltime: 'Full-time jobs'
 };
 
-const IMAGE_VERSION = '20261127';
+const IMAGE_VERSION = '20261127b';
 
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
