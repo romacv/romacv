@@ -6,7 +6,7 @@ Every project of Roman Resenchuk in one table. Checkouts live side by side in `~
 
 | Project | Runs on | What it is | State | Checkout | GitHub | Live |
 |---|---|---|---|---|---|---|
-| Better Monitor | Mac menu bar | Makes an external monitor feel like the built-in display: DDC/CI brightness, Retina sharpness, scaling, color profiles | Free notarized download; Mac App Store version prepared, not submitted | `~/Dev/better-monitor` | — (local only) | [bettermonitor.pages.dev](https://bettermonitor.pages.dev) |
+| Better Monitor | Mac menu bar | Makes an external monitor feel like the built-in display: DDC/CI brightness, Retina sharpness, scaling, color profiles | Free notarized download; Mac App Store 0.1.0 in App Review | `~/Dev/better-monitor` | — (local only) | [bettermonitor.pages.dev](https://bettermonitor.pages.dev) |
 | Money Currency Converter: Best | iPhone | Currency converter with live and offline rates for 150+ currencies | On the App Store | `~/Dev/BestCurrency` | romacv/BestCurrency (private) | [resrom.com/projects/currency](https://resrom.com/projects/currency) |
 | Censor & Blur Faces: Pixero | iPhone | On-device photo editor: background removal, document scan, redaction | On the App Store | `~/Dev/pixero` | ksramm/pixero (private) | [resrom.com/projects/pixero](https://resrom.com/projects/pixero) |
 | Snoring Tracker: SleepTrack | iPhone | Records snoring and sleep talk overnight and plays the clips back | On the App Store | `~/Dev/sleeptracker` | romacv/sleeptracker (private) | [resrom.com/projects/sleeptracker](https://resrom.com/projects/sleeptracker) |

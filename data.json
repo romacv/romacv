@@ -1,15 +1,5 @@
 {
     "2026": {
-        "bettermonitor": {
-            "title": "Better Monitor",
-            "kind": "own",
-            "desc": "Better Monitor makes an external monitor feel like the Mac's built-in display, from the menu bar. It sets the monitor's hardware brightness over the display cable with DDC/CI and can follow the built-in display's brightness, turns on Retina (HiDPI) sharpness where macOS does not offer it, and brings the same scale steps from Larger to More space with a color profile picker. Free, with no account, no network requests and no analytics, in English and Russian. A notarized download for macOS 15 or later.",
-            "link": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
-            "platforms": "Mac menu bar",
-            "stack": "Swift 6, SwiftUI, own MonitorKit Swift package, DDC/CI over IOAVService, CGVirtualDisplay for HiDPI modes, ColorSync, Core Graphics display modes, 54 tests",
-            "myApp": 1,
-            "img": "better-monitor"
-        },
         "telegramcheckers": {
             "title": "Telegram Checkers",
             "kind": "own",
@@ -19,6 +9,16 @@
             "platforms": "Telegram bot and Mini App",
             "stack": "TypeScript, Hono, Cloudflare Workers, D1, Drizzle, Telegram Bot API, Telegram Stars",
             "img": "telegram-checkers"
+        },
+        "durakbot": {
+            "title": "Durak in Chat",
+            "kind": "own",
+            "type": "tool",
+            "desc": "Podkidnoy durak inside Telegram: 36 cards, 2 to 6 players at one table, people and bots together, in a fullscreen Mini App. An invite card sent to any chat seats friends at the table and updates as the game goes, a rematch is one tap, and a group chat keeps its own weekly rating. VIP, hints and an autopilot that finishes a game for you are sold for Telegram Stars, with refunds handled by the bot. The rules engine and the bots are written from scratch. Hosted on Cloudflare Workers with a D1 database on the free plan.",
+            "link": "https://t.me/durak_v_chate_bot",
+            "platforms": "Telegram bot and Mini App",
+            "stack": "TypeScript, Hono, Cloudflare Workers, D1, Cron Triggers, Telegram Bot API, Telegram Stars",
+            "img": "durak-chat-bot"
         },
         "cloudshots": {
             "title": "Screenshot Manager: CloudShots",
@@ -162,6 +162,16 @@
         }
     },
     "2024": {
+        "bettermonitor": {
+            "title": "Better Monitor",
+            "kind": "own",
+            "desc": "Better Monitor makes an external monitor feel like the Mac's built-in display, from the menu bar. It sets the monitor's hardware brightness over the display cable with DDC/CI and can follow the built-in display's brightness, turns on Retina (HiDPI) sharpness where macOS does not offer it, and brings the same scale steps from Larger to More space with a color profile picker. Free, with no account, no network requests and no analytics, in English and Russian. A notarized download for macOS 15 or later.",
+            "link": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
+            "platforms": "Mac menu bar",
+            "stack": "Swift 6, SwiftUI, own MonitorKit Swift package, DDC/CI over IOAVService, CGVirtualDisplay for HiDPI modes, ColorSync, Core Graphics display modes, 54 tests",
+            "myApp": 1,
+            "img": "better-monitor"
+        },
         "docuclean": {
             "title": "PDF Scanner & OCR: DocuClean",
             "kind": "own",
@@ -215,7 +225,6 @@
             "title": "MyNovel: Novels & Stories",
             "kind": "freelance",
             "desc": "Led the development of MyNovel, a premium iOS reading platform built with Clean Swift architecture. As the technical lead, I managed the team that shipped the app. It launched with a scalable architecture.",
-            "link": "https://apps.apple.com/us/app/id1572410762",
             "img": "mynovels"
         }
     },
@@ -320,7 +329,6 @@
             "kind": "fulltime",
             "years": "2014–2015",
             "desc": "Developed a smart home management system for Ready For Sky (R4S). As the lead developer, I coordinated the team, implemented new modules and improved the system architecture. The project used Agile/Scrum and GitFlow, with extensive documentation. Developed under OOO \"Tekhnopoisk\"/ OOO \"Erlab\" (REDMOND, Ready For Sky), the system offers home automation capabilities.",
-            "link": "https://itunes.apple.com/ru/app/ready-for-sky-otkroj-novuu/id927991375?mt=8",
             "img": "readyforsky"
         },
         "zonesdating": {
