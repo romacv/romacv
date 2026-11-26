@@ -1,5 +1,63 @@
 {
     "2026": {
+        "cloudshots": {
+            "title": "Screenshot Manager: CloudShots",
+            "kind": "own",
+            "desc": "CloudShots turns every screenshot on iPhone, iPad and Mac into a searchable history. On-device text recognition finds any screenshot by the words inside it, iCloud keeps the library in sync across devices with no account and no server, and a Mac menu bar panel captures and shares in one click. Built with SwiftUI, CloudKit, Vision and Apple Intelligence, localized into 13 languages. Available on the App Store for iPhone, iPad, Apple Watch and Mac.",
+            "link": "https://apps.apple.com/app/id6776119510",
+            "platforms": "iPhone, iPad, Mac, Apple Watch",
+            "stack": "Swift 6, one shared Swift package for three apps and two extensions, GRDB, CloudKit sync through the user's own iCloud, Vision, Foundation Models, MLX, ScreenCaptureKit, 2,800+ tests",
+            "myApp": 1,
+            "img": "cloudshots"
+        },
+        "nostress": {
+            "title": "HRV Stress Tracker: NoStress",
+            "kind": "own",
+            "desc": "NoStress reads heart rate variability from Apple Watch and Fitbit to show your stress level in real time, on the wrist and on the phone. It sends gentle check-in notifications when your body needs a pause, and turns HRV, resting heart rate, sleep and activity into a daily overview and monthly trends. Built with SwiftUI, HealthKit, WatchKit and WidgetKit.",
+            "link": "https://apps.apple.com/app/id6756629270",
+            "platforms": "iPhone, Apple Watch",
+            "stack": "SwiftUI, HealthKit, WatchConnectivity, WidgetKit, Swift Charts, background tasks",
+            "myApp": 5,
+            "privacy": "/projects/nostress/privacy",
+            "img": "nostress",
+            "page": "/projects/nostress"
+        },
+        "currency": {
+            "title": "Money Currency Converter: Best",
+            "kind": "own",
+            "desc": "A fast currency converter with live and offline exchange rates for 150+ currencies, a home screen widget, conversion history and a built-in calculator. Rates come from free public sources and are cached for travel without internet. Built with SwiftUI and WidgetKit.",
+            "link": "https://apps.apple.com/app/id6755351989",
+            "platforms": "iPhone",
+            "stack": "SwiftUI, WidgetKit, StoreKit",
+            "myApp": 10,
+            "img": "currency",
+            "page": "/projects/currency",
+            "privacy": "/projects/currency/privacy"
+        },
+        "glossmi": {
+            "title": "Offline Translator AI: Glossmi",
+            "kind": "own",
+            "desc": "A translator that explains every word: tap any word of a translation to see its in-context meaning, literal sense, part of speech, alternatives with nuance, formality and idioms, generated on the iPhone, with translation itself free, unlimited and offline, where rival translators send text to a server and give one flat answer.",
+            "link": "https://apps.apple.com/app/id6817585929",
+            "platforms": "iPhone",
+            "stack": "Swift 6, Translation, MLX local models, Speech, Vision, WidgetKit, App Intents",
+            "myApp": 7,
+            "img": "glossmi",
+            "page": "/projects/glossmi",
+            "privacy": "/projects/glossmi/privacy"
+        },
+        "cardmi": {
+            "title": "Loyalty Card Wallet: Cardmi",
+            "kind": "own",
+            "desc": "A plain loyalty card wallet with no account, no ads and no shopping app around it: scan a card with the camera, show its barcode full screen at full brightness, on a widget and on Apple Watch.",
+            "link": "https://apps.apple.com/app/id6817015127",
+            "platforms": "iPhone, Apple Watch",
+            "stack": "Swift 6, SwiftData, PassKit, VisionKit, WidgetKit, Core Spotlight, App Intents, Firebase Functions",
+            "myApp": 8,
+            "img": "cardmi",
+            "page": "https://cardmi-app.web.app",
+            "privacy": "https://cardmi-app.web.app/privacy"
+        },
         "telegramcheckers": {
             "title": "Telegram Checkers",
             "kind": "own",
@@ -19,16 +77,6 @@
             "platforms": "Telegram bot and Mini App",
             "stack": "TypeScript, Hono, Cloudflare Workers, D1, Cron Triggers, Telegram Bot API, Telegram Stars",
             "img": "durak-chat-bot"
-        },
-        "cloudshots": {
-            "title": "Screenshot Manager: CloudShots",
-            "kind": "own",
-            "desc": "CloudShots turns every screenshot on iPhone, iPad and Mac into a searchable history. On-device text recognition finds any screenshot by the words inside it, iCloud keeps the library in sync across devices with no account and no server, and a Mac menu bar panel captures and shares in one click. Built with SwiftUI, CloudKit, Vision and Apple Intelligence, localized into 13 languages. Available on the App Store for iPhone, iPad, Apple Watch and Mac.",
-            "link": "https://apps.apple.com/app/id6776119510",
-            "platforms": "iPhone, iPad, Mac, Apple Watch",
-            "stack": "Swift 6, one shared Swift package for three apps and two extensions, GRDB, CloudKit sync through the user's own iCloud, Vision, Foundation Models, MLX, ScreenCaptureKit, 2,800+ tests",
-            "myApp": 2,
-            "img": "cloudshots"
         },
         "marcus": {
             "title": "Marcus: Second Brain",
@@ -50,54 +98,6 @@
             "stack": "Ruby, shell",
             "img": "claudestatusline",
             "cover": "claudestatusline.svg"
-        },
-        "nostress": {
-            "title": "HRV Stress Tracker: NoStress",
-            "kind": "own",
-            "desc": "NoStress reads heart rate variability from Apple Watch and Fitbit to show your stress level in real time, on the wrist and on the phone. It sends gentle check-in notifications when your body needs a pause, and turns HRV, resting heart rate, sleep and activity into a daily overview and monthly trends. Built with SwiftUI, HealthKit, WatchKit and WidgetKit.",
-            "link": "https://apps.apple.com/app/id6756629270",
-            "platforms": "iPhone, Apple Watch",
-            "stack": "SwiftUI, HealthKit, WatchConnectivity, WidgetKit, Swift Charts, background tasks",
-            "myApp": 4,
-            "privacy": "/projects/nostress/privacy",
-            "img": "nostress",
-            "page": "/projects/nostress"
-        },
-        "currency": {
-            "title": "Money Currency Converter: Best",
-            "kind": "own",
-            "desc": "A fast currency converter with live and offline exchange rates for 150+ currencies, a home screen widget, conversion history and a built-in calculator. Rates come from free public sources and are cached for travel without internet. Built with SwiftUI and WidgetKit.",
-            "link": "https://apps.apple.com/app/id6755351989",
-            "platforms": "iPhone",
-            "stack": "SwiftUI, WidgetKit, StoreKit",
-            "myApp": 9,
-            "img": "currency",
-            "page": "/projects/currency",
-            "privacy": "/projects/currency/privacy"
-        },
-        "glossmi": {
-            "title": "Offline Translator AI: Glossmi",
-            "kind": "own",
-            "desc": "A translator that explains every word: tap any word of a translation to see its in-context meaning, literal sense, part of speech, alternatives with nuance, formality and idioms, generated on the iPhone, with translation itself free, unlimited and offline, where rival translators send text to a server and give one flat answer.",
-            "link": "https://apps.apple.com/app/id6817585929",
-            "platforms": "iPhone",
-            "stack": "Swift 6, Translation, MLX local models, Speech, Vision, WidgetKit, App Intents",
-            "myApp": 6,
-            "img": "glossmi",
-            "page": "/projects/glossmi",
-            "privacy": "/projects/glossmi/privacy"
-        },
-        "cardmi": {
-            "title": "Loyalty Card Wallet: Cardmi",
-            "kind": "own",
-            "desc": "A plain loyalty card wallet with no account, no ads and no shopping app around it: scan a card with the camera, show its barcode full screen at full brightness, on a widget and on Apple Watch.",
-            "link": "https://apps.apple.com/app/id6817015127",
-            "platforms": "iPhone, Apple Watch",
-            "stack": "Swift 6, SwiftData, PassKit, VisionKit, WidgetKit, Core Spotlight, App Intents, Firebase Functions",
-            "myApp": 7,
-            "img": "cardmi",
-            "page": "https://cardmi-app.web.app",
-            "privacy": "https://cardmi-app.web.app/privacy"
         }
     },
     "2025": {
@@ -119,7 +119,7 @@
             "link": "https://apps.apple.com/app/id6757597561",
             "platforms": "Mac menu bar, iPhone",
             "stack": "SwiftUI, AppKit, WidgetKit, two shared Swift packages, Keychain",
-            "myApp": 10,
+            "myApp": 11,
             "img": "usagebattery",
             "page": "/projects/usage-battery",
             "privacy": "/projects/usage-battery/privacy"
@@ -143,7 +143,7 @@
             "link": "https://apps.apple.com/app/id6746938495",
             "platforms": "iPhone, iPad",
             "stack": "SwiftUI, Firebase AI, Firestore, Lottie, Swift Charts",
-            "myApp": 11,
+            "myApp": 4,
             "img": "mathpanda",
             "page": "/projects/math-games",
             "privacy": "https://math-panda-ai.web.app/privacy"
@@ -155,7 +155,7 @@
             "link": "https://apps.apple.com/app/id6815288215",
             "platforms": "iPhone",
             "stack": "Swift 6, AVFoundation, SwiftData, Swift Charts, App Intents",
-            "myApp": 8,
+            "myApp": 9,
             "img": "sleeptrack",
             "page": "/projects/sleeptracker",
             "privacy": "/projects/sleeptracker/privacy"
@@ -169,7 +169,7 @@
             "link": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
             "platforms": "Mac menu bar",
             "stack": "Swift 6, SwiftUI, own MonitorKit Swift package, DDC/CI over IOAVService, CGVirtualDisplay for HiDPI modes, ColorSync, Core Graphics display modes, 54 tests",
-            "myApp": 1,
+            "myApp": 2,
             "img": "better-monitor"
         },
         "docuclean": {
@@ -179,7 +179,7 @@
             "link": "https://apps.apple.com/app/id6815216632",
             "platforms": "iPhone",
             "stack": "Swift 6, VisionKit, Vision, PDFKit, PencilKit, SwiftData, CloudKit, Foundation Models",
-            "myApp": 5,
+            "myApp": 6,
             "img": "docuclean",
             "page": "/projects/docuclean",
             "privacy": "/projects/docuclean/privacy"

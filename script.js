@@ -88,6 +88,14 @@ function renderCard({ key, year, project }) {
     link.appendChild(createElement('span', 'summary', firstSentence(project.desc)));
 
     item.appendChild(link);
+
+    if (project.link && project.link.startsWith('https://t.me/')) {
+        const action = createElement('a', 'project-action', 'Try in Telegram');
+        action.href = project.link;
+        action.target = '_blank';
+        action.rel = 'noopener';
+        item.appendChild(action);
+    }
     return item;
 }
 

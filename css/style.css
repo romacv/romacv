@@ -3090,6 +3090,36 @@ main section.projects a.project-card:focus-visible {
     color: #7ec9ab;
   }
 }
+main section.projects a.project-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 1.25em;
+  border: 1px solid #7ec9ab;
+  border-radius: 1em;
+  color: #212529;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+main section.projects a.project-action:focus-visible {
+  outline: 2px solid #212529;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  main section.projects a.project-action:hover {
+    background-color: #7ec9ab;
+    color: #212529;
+    text-decoration: none;
+  }
+}
 main section.projects .kind-filters {
   display: flex;
   flex-wrap: nowrap;
