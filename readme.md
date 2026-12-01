@@ -1,4 +1,3 @@
-Senior iOS/macOS Developer  (since 2011) 
 ```
 Now: Senior iOS/macOS Developer, Agentic AI at Paste (Denmark, remote)
 
