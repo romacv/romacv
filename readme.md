@@ -1,5 +1,7 @@
 Senior iOS/macOS Developer  (since 2011) 
 ```
+Now: Senior iOS/macOS Developer, Agentic AI at Paste (Denmark, remote), since Aug 2025
+
 Focus: high-performance, scalable, secure mobile apps. Really care about great UI/UX and architectures
 Strengths: best practices, clean architecture, mentoring, communication
 Since AI appeared, daily use of coding assistants and copilots to boost speed and quality
