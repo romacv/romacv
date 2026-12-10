@@ -4,7 +4,7 @@
 
 ## Resume
 - [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS & Agentic AI Developer, on Apple platforms since 2011, open to senior and lead roles, remote.
-- Paste, Senior iOS/macOS Developer, Agentic AI (Aug 2025 to Dec 2026): led the Paste 6 redesign in Liquid Glass for macOS 26, iOS 26 and iPadOS 26; shipped Apple Intelligence Writing Tools with tones, Intelligent Clipboard suggestions, Power Search with text recognition, iPhone Duo support and the Paste Stack redesign; brought Claude Code agents for CI code review and feature work to the team.
+- Paste, Senior iOS/macOS Developer, Agentic AI (Aug 2025 to Dec 2026): led the Paste 6 redesign in Liquid Glass for macOS 26, iOS 26 and iPadOS 26; built Paste MCP, a built-in local MCP server for Claude, Codex and Cursor; moved Paste 7 for iPhone and iPad to a new SwiftUI foundation and redesigned the Paste keyboard; shipped Apple Intelligence Writing Tools with tones, Intelligent Clipboard suggestions, Power Search with text recognition, iPhone Duo support and the Paste Stack redesign; made the search index rebuild itself and kept Paste fast with large histories, made sync more reliable and added screen-sharing privacy controls; brought Claude Code agents for CI code review and feature work to the team.
 - Earlier: Senior iOS Developer at X-Chess & X-Checkers (2024 to 2025), Lead iOS Developer at 585 Gold (2023 to 2024, team of up to 6) and ONDOC (2022 to 2023, 30+ white-label apps), Senior iOS Developer at Tapcentive (2019 to 2021), Middle iOS Developer at Flyp (2017 to 2019) and Ready for Sky (2014 to 2015), Junior iOS Developer at FreshOffice (2011 to 2014).
 
 ## Services
