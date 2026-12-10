@@ -29,7 +29,6 @@
         content="A project by Roman Resenchuk, iOS/macOS and agentic AI developer.">
     <meta name="twitter:image" content="https://www.resrom.com/img/avatar3.jpg">
 
-    <link rel="canonical" href="https://www.resrom.com/project?name=">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile summary">
@@ -49,6 +48,7 @@
             <div class="menu">
                 <ul>
                     <li><a href="/projects">All projects</a></li>
+                    <li><a href="/resume">Resume</a></li>
                     <li><a href="/blog">Blog</a></li>
                     <li><a href="/#about">About me</a></li>
                     <li><a href="/#contact">Contact me</a></li>
@@ -111,7 +111,13 @@
                 document.querySelector('meta[name="twitter:title"]').setAttribute('content', `${project.title} | Roman Resenchuk`);
                 document.querySelector('meta[name="twitter:description"]').setAttribute('content', project.desc);
                 document.querySelector('meta[name="twitter:image"]').setAttribute('content', `https://www.resrom.com/img/works/${project.img}.jpg`);
-                document.querySelector('link[rel="canonical"]').setAttribute('href', `https://www.resrom.com/project?name=${projectName}`);
+                let canonical = document.querySelector('link[rel="canonical"]');
+                if (!canonical) {
+                    canonical = document.createElement('link');
+                    canonical.rel = 'canonical';
+                    document.head.appendChild(canonical);
+                }
+                canonical.href = `https://www.resrom.com/project?name=${projectName}`;
 
                 const container = document.getElementById('project-details');
 
