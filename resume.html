@@ -152,7 +152,7 @@
         @page { size: Letter; margin: 0.42in 0.5in; }
 
         @media print {
-            body { background: #fff; font-size: 8.7pt; line-height: 1.36; }
+            body { background: #fff; font-size: 8.7pt; line-height: 1.32; }
             .topbar, .noprint { display: none !important; }
             .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
             h1 { font-size: 17pt; }
@@ -189,16 +189,17 @@
                 <h3>Senior iOS/macOS Developer, Agentic AI, Paste</h3>
                 <p class="when">Aug 2025 – Dec 2026, Denmark, remote</p>
                 <p>Paste, the clipboard manager for Mac, iPhone and iPad (App Store Editors' Choice).</p>
-                <p class="stack">Stack: Swift, SwiftUI, AppKit, UIKit, Apple Intelligence, Liquid Glass, MCP, Claude Code, Codex</p>
+                <p class="stack">Stack: Swift, SwiftUI, UIKit, AppKit, Apple Intelligence, Vision, Core Data, CloudKit, StoreKit, Claude Code, Codex</p>
                 <ul>
-                    <li>Led the Paste 6 redesign in Liquid Glass for macOS 26, iOS 26 and iPadOS 26: floating translucent main window, Compact Mode, new iPhone navigation and iPad multi-window.</li>
-                    <li>Moved Paste 7 for iPhone and iPad to a new SwiftUI foundation; redesigned the Paste keyboard with typing modes, lower memory use and faster start.</li>
-                    <li>Built Paste MCP: a built-in local MCP server that connects the clipboard history to Claude, Codex, Cursor and other AI tools.</li>
-                    <li>Shipped Apple Intelligence features: Writing Tools with tones, and Intelligent Clipboard, on-device suggestions of the next item to paste.</li>
-                    <li>Built Power Search: smart filters by type, app, device and date, typo-tolerant search and text recognition inside screenshots and photos; made the search index rebuild itself and kept Paste responsive with large histories.</li>
-                    <li>Brought Paste to iPhone Duo and redesigned Paste Stack: drag to reorder, paste out of turn, Paste All and Undo.</li>
-                    <li>Made sync more reliable and added privacy controls that hide Paste during screen sharing.</li>
-                    <li>Brought agentic development to the team: Claude Code agents for CI code review, feature building and SwiftUI, with shared Claude Code and Codex configuration.</li>
+                    <li>Built the Paste 6 Liquid Glass redesign on iPhone and iPad for iOS 26 and iPadOS 26: new bottom bar, preview and editor.</li>
+                    <li>Moved the iOS app to a SwiftUI foundation for Paste 7 and reworked the Paste keyboard: iOS 26 appearance, lower peak memory, faster open.</li>
+                    <li>Shipped Apple Intelligence features in Paste: Writing Tools with tones on Mac, iPhone and iPad, and Intelligent Clipboard, on-device suggestions of the next item to paste.</li>
+                    <li>Built the search behind Power Search: a query language with filters, text search inside images (OCR) and highlighted matches.</li>
+                    <li>Brought Paste to iPhone Duo and added privacy controls that hide Paste during screen sharing on Mac and iOS.</li>
+                    <li>Reworked onboarding on Mac and iPhone and built new StoreKit paywalls and limited-time offers.</li>
+                    <li>Hardened reliability: fixed crash families from crash reports across the keyboard, Core Data store and StoreKit; recovery from a corrupt store and a full disk; deletions that sync can no longer bring back.</li>
+                    <li>Modernized the codebase: localization in Xcode String Catalogs and a typed settings layer that SwiftUI views react to.</li>
+                    <li>Brought agentic development to the team: Claude Code review in CI, custom Claude Code agents and an engineering wiki kept up by agents; helped shape and launch Paste MCP, the built-in MCP server that connects Paste to Claude, Codex and Cursor.</li>
                 </ul>
             </div>
 
