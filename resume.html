@@ -68,9 +68,8 @@
     <style>
         :root {
             --ink: #1d1d1f;
-            --muted: #55555a;
-            --rule: #d2d2d7;
-            --link: #0b57d0;
+            --muted: #6e6e73;
+            --link: #2a5bd7;
         }
 
         * { box-sizing: border-box; }
@@ -81,11 +80,9 @@
             margin: 0;
             background: #f5f5f5;
             color: var(--ink);
-            font-family: "JetBrainsMono NF", "JetBrains Mono", "JetBrains Mono NL", "JetBrainsMonoNL NF", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-            font-variant-ligatures: none;
-            font-feature-settings: "calt" 0, "liga" 0;
-            font-size: 13px;
-            line-height: 1.5;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.45;
         }
 
         a { color: var(--link); text-decoration: none; }
@@ -99,70 +96,73 @@
             flex-wrap: wrap;
             gap: 8px 16px;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .sheet {
             max-width: 860px;
             margin: 12px auto 40px;
             background: #fff;
-            padding: 40px 48px;
+            padding: 40px 56px;
             border-radius: 12px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
         }
 
-        h1 { font-size: 24px; margin: 0; }
-        .role { font-size: 14px; font-weight: 700; margin: 2px 0 6px; }
-        .contacts { color: var(--muted); margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; }
+        header { text-align: center; }
+        header > p:last-child { text-align: left; margin-top: 16px; }
+        h1 { font-size: 30px; font-weight: 700; margin: 0; }
+        .role { font-size: 18px; font-weight: 400; color: #3a3a3c; margin: 2px 0 2px; }
+        .contacts { margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
         .contacts a, .contacts .item { white-space: nowrap; }
-        .contacts .sep { color: var(--rule); padding: 0 4px; }
+        .contacts .sep { font-size: 0; }
+        .contacts .sep::before { content: "•"; font-size: 15px; padding: 0 5px; color: var(--ink); }
 
         h2 {
-            font-size: 12px;
-            letter-spacing: 0.08em;
+            font-size: 17px;
+            font-weight: 700;
             text-transform: uppercase;
-            margin: 18px 0 8px;
-            padding-bottom: 3px;
-            border-bottom: 1px solid var(--rule);
+            margin: 16px 0 8px;
         }
 
-        p { margin: 0 0 6px; }
+        p { margin: 0 0 4px; }
 
-        .job { margin: 0 0 14px; }
+        .job { margin: 0 0 12px; }
         .job h3, .when, h2 { break-after: avoid; }
         li, .stack { break-inside: avoid; }
-        .job h3 { font-size: 13px; margin: 0; }
-        .when { color: var(--muted); margin: 0 0 4px; }
-        .stack { color: var(--muted); }
+        .job h3 { font-size: 16px; font-weight: 700; margin: 0; }
+        .when { color: var(--muted); margin: 0 0 6px; }
 
-        ul { margin: 2px 0 6px; padding-left: 2ch; }
-        li { margin: 0 0 2px; padding-left: 0; }
+        ul { margin: 2px 0 4px; padding-left: 1.6ch; }
+        li { margin: 0 0 1px; padding-left: 0; }
         li::marker { content: "• "; }
 
         .apps { margin-top: 2px; }
 
         @media (max-width: 600px) {
-            body { font-size: 12px; background: #fff; }
+            body { font-size: 14px; background: #fff; }
             .sheet { padding: 20px 16px; margin: 4px 0 24px; border-radius: 0; box-shadow: none; }
             .topbar { padding: 12px 16px 0; }
-            h1 { font-size: 20px; }
+            h1 { font-size: 24px; }
+            .role { font-size: 16px; }
         }
 
-        @page { size: Letter; margin: 0.42in 0.5in; }
+        @page { size: Letter; margin: 0.5in 0.8in; }
 
         @media print {
-            body { background: #fff; font-size: 8pt; line-height: 1.32; }
+            body { background: #fff; font-size: 9.4pt; line-height: 1.32; }
             .topbar, .noprint { display: none !important; }
             .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
-            h1 { font-size: 17pt; }
-            .role { font-size: 10.5pt; }
-            h2 { font-size: 8.6pt; margin: 9px 0 5px; }
-            .job { margin-bottom: 8px; }
-            p { margin-bottom: 3px; }
-            ul { margin: 1px 0 3px; }
-            li { margin-bottom: 1px; }
-            .job h3 { font-size: 8.5pt; }
-            a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); }
+            h1 { font-size: 18.8pt; }
+            .role { font-size: 11.3pt; }
+            .contacts .sep::before { font-size: 9.4pt; }
+            header > p:last-child { margin-top: 12px; }
+            h2 { font-size: 10.4pt; margin: 8px 0 4px; }
+            .job { margin-bottom: 6px; }
+            .when { margin-bottom: 4px; }
+            p { margin-bottom: 1px; }
+            ul { margin: 0 0 1px; }
+            li { margin-bottom: 0; }
+            .job h3 { font-size: 9.9pt; }
         }
     </style>
 </head>
@@ -170,7 +170,7 @@
 <body>
     <nav class="topbar" aria-label="Site">
         <a href="/">resrom.com</a>
-        <span><a href="/projects">Projects</a> &nbsp; <a href="/blog">Blog</a> &nbsp; <a href="/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf?v=20261211c">Download PDF</a></span>
+        <span><a href="/projects">Projects</a> &nbsp; <a href="/blog">Blog</a> &nbsp; <a href="/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf?v=20261211d">Download PDF</a></span>
     </nav>
 
     <main class="sheet">
