@@ -1,5 +1,5 @@
 ```
-Open to work: senior and lead iOS/macOS roles, remote. Resume: https://www.resrom.com/resume
+Open to work: actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote. Resume: https://www.resrom.com/resume
 Last: Senior iOS/macOS Developer, Agentic AI at Paste (Denmark, remote), Aug 2025 – Dec 2026
 
 Focus: high-performance, scalable, secure mobile apps. Really care about great UI/UX and architectures
