@@ -2792,9 +2792,6 @@ main section.contactme .contact-links a {
 main section.contactme .contact-links img {
   margin-right: 0;
 }
-main section.contactme .contact-links a[href^="mailto:"] {
-  text-transform: none;
-}
 main section.projects {
   padding-top: 24px;
 }
