@@ -67,9 +67,8 @@
     <script type="module" src="firebase-analytics.js"></script>
     <style>
         :root {
-            --ink: #1d1d1f;
-            --muted: #6e6e73;
-            --link: #2a5bd7;
+            --ink: #000;
+            --link: #1155cc;
         }
 
         * { box-sizing: border-box; }
@@ -80,13 +79,12 @@
             margin: 0;
             background: #f5f5f5;
             color: var(--ink);
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-size: 15px;
-            line-height: 1.45;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+            line-height: 1.25;
         }
 
-        a { color: var(--link); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a { color: var(--link); text-decoration: underline; }
 
         .topbar {
             max-width: 860px;
@@ -96,73 +94,64 @@
             flex-wrap: wrap;
             gap: 8px 16px;
             justify-content: space-between;
+            font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
             font-size: 13px;
         }
+        .topbar a { text-decoration: none; }
 
         .sheet {
             max-width: 860px;
             margin: 12px auto 40px;
             background: #fff;
-            padding: 40px 56px;
+            padding: 32px 40px;
             border-radius: 12px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
         }
 
         header { text-align: center; }
-        header > p:last-child { text-align: left; margin-top: 16px; }
-        h1 { font-size: 30px; font-weight: 700; margin: 0; }
-        .role { font-size: 18px; font-weight: 400; color: #3a3a3c; margin: 2px 0 2px; }
-        .contacts { margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
+        header > p:last-child { text-align: left; margin-top: 1.25em; }
+        h1 { font-size: 32px; font-weight: 400; margin: 0; }
+        .role { font-weight: 700; margin: 0; }
+        .contacts { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
         .contacts a, .contacts .item { white-space: nowrap; }
         .contacts .sep { font-size: 0; }
-        .contacts .sep::before { content: "•"; font-size: 15px; padding: 0 5px; color: var(--ink); }
+        .contacts .sep::before { content: "\25CF"; font-size: 10px; padding: 0 4px; color: var(--ink); vertical-align: 1px; }
 
         h2 {
-            font-size: 17px;
+            font-size: 1em;
             font-weight: 700;
             text-transform: uppercase;
-            margin: 16px 0 8px;
+            margin: 1.25em 0 0;
         }
 
-        p { margin: 0 0 4px; }
+        p { margin: 0; }
 
-        .job { margin: 0 0 12px; }
+        .job { margin: 1.25em 0 0; }
         .job h3, .when, h2 { break-after: avoid; }
         li, .stack { break-inside: avoid; }
-        .job h3 { font-size: 16px; font-weight: 700; margin: 0; }
-        .when { color: var(--muted); margin: 0 0 6px; }
+        .job h3 { font-size: 1em; font-weight: 700; margin: 0; }
+        .when { margin: 0 0 1.25em; }
 
-        ul { margin: 2px 0 4px; padding-left: 1.6ch; }
-        li { margin: 0 0 1px; padding-left: 0; }
-        li::marker { content: "• "; }
-
-        .apps { margin-top: 2px; }
+        ul { margin: 0; padding: 0; list-style: none; }
+        li { margin: 0; padding: 0; }
+        li::before { content: "\2022  "; white-space: pre; }
+        h2 + ul { margin-top: 0; }
 
         @media (max-width: 600px) {
-            body { font-size: 14px; background: #fff; }
+            body { font-size: 15px; background: #fff; }
             .sheet { padding: 20px 16px; margin: 4px 0 24px; border-radius: 0; box-shadow: none; }
             .topbar { padding: 12px 16px 0; }
-            h1 { font-size: 24px; }
-            .role { font-size: 16px; }
+            h1 { font-size: 28px; }
         }
 
-        @page { size: Letter; margin: 0.5in 0.8in; }
+        @page { size: Letter; margin: 0.3in 0.4in 0.4in; }
 
         @media print {
-            body { background: #fff; font-size: 9.4pt; line-height: 1.32; }
+            body { background: #fff; font-size: 11pt; line-height: 13.5pt; }
             .topbar, .noprint { display: none !important; }
             .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
-            h1 { font-size: 18.8pt; }
-            .role { font-size: 11.3pt; }
-            .contacts .sep::before { font-size: 9.4pt; }
-            header > p:last-child { margin-top: 12px; }
-            h2 { font-size: 10.4pt; margin: 8px 0 4px; }
-            .job { margin-bottom: 6px; }
-            .when { margin-bottom: 4px; }
-            p { margin-bottom: 1px; }
-            ul { margin: 0 0 1px; }
-            li { margin-bottom: 0; }
-            .job h3 { font-size: 9.9pt; }
+            h1 { font-size: 22pt; line-height: 26pt; }
+            .contacts .sep::before { font-size: 7pt; }
         }
     </style>
 </head>
@@ -170,7 +159,7 @@
 <body>
     <nav class="topbar" aria-label="Site">
         <a href="/">resrom.com</a>
-        <span><a href="/projects">Projects</a> &nbsp; <a href="/blog">Blog</a> &nbsp; <a href="/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf?v=20261211d">Download PDF</a></span>
+        <span><a href="/projects">Projects</a> &nbsp; <a href="/blog">Blog</a> &nbsp; <a href="/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf?v=20261211e">Download PDF</a></span>
     </nav>
 
     <main class="sheet">
