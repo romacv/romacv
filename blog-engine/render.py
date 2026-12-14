@@ -367,7 +367,7 @@ def render_article(post, files):
         f'<p class="blog-meta">By {AUTHOR}, <time datetime="{escape(post["publishedAt"])}">{format_post_date(post["publishedAt"])}</time>{updated} · {reading_minutes(post)} min read</p>'
         f'{video}{carousel}<div class="blog-body">{render_markdown(post["body"], slug, {image["src"]: image for image in post.get("images", [])})}{transcript}</div>'
         f"{tag_list}"
-        f'<aside class="blog-author"><p><strong>{AUTHOR}</strong>, {escape(AUTHOR_TITLE)}, is looking for a full-time role, remote worldwide. '
+        f'<aside class="blog-author"><p><strong>{AUTHOR}</strong>, {escape(AUTHOR_TITLE)}. I am looking for a full-time role, remote worldwide. '
         '<a href="/hire">Hire me</a></p></aside>'
         '<p><a href="/blog" class="blog-back">All posts</a></p></article>'
     )
