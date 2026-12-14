@@ -178,7 +178,7 @@ faq = [
     ("Is Roman Resenchuk available for hire?", "Yes. He is actively looking for a full-time role as a Senior iOS/macOS &amp; Agentic AI Engineer, remote worldwide."),
     ("Which Apple frameworks does he work with?", "Swift, SwiftUI, UIKit, AppKit, Swift Concurrency, Core Data, CloudKit, StoreKit 2, Vision, Foundation Models, WidgetKit, HealthKit and ScreenCaptureKit."),
     ("Does he build MCP servers and Claude Code agents?", "Yes. He builds remote MCP servers with OAuth on Cloudflare Workers, custom Claude Code agents and agent harnesses with rules, skills, subagents and hooks."),
-    ("Where is he located?", "He works remotely and is open to teams anywhere in the world."),
+    ("Where is he located?", "He is a digital nomad: he works remotely and is open to teams anywhere in the world."),
 ]
 desc = "Roman Resenchuk, Senior iOS/macOS & Agentic AI Engineer: native Swift and SwiftUI apps, AI features, Claude Code agents and MCP servers. Actively looking for a full-time role, remote worldwide."
 PAGES.append(dict(
@@ -227,7 +227,7 @@ faq = [
     ("Роман Ресенчук сейчас ищет работу?", "Да. Он в активном поиске работы на позицию Senior iOS/macOS &amp; Agentic AI Engineer: полная занятость, только удалённо, по всему миру."),
     ("С какими технологиями Apple он работает?", "Swift, SwiftUI, UIKit, AppKit, Swift Concurrency, Core Data, CloudKit, StoreKit 2, Vision, Foundation Models, WidgetKit, HealthKit."),
     ("Делает ли он MCP-серверы и агентов для Claude Code?", "Да: удалённые MCP-серверы с OAuth на Cloudflare Workers, собственные агенты Claude Code и обвязку для них с правилами, скиллами, сабагентами и хуками."),
-    ("Где он находится?", "Работает удалённо и рассматривает команды из любой страны."),
+    ("Где он находится?", "Он digital nomad: работает удалённо и рассматривает команды из любой страны."),
 ]
 desc = "Роман Ресенчук, Senior iOS/macOS & Agentic AI Engineer: приложения на Swift и SwiftUI, AI-функции, агенты Claude Code и MCP-серверы. В активном поиске работы: полная занятость, удалённо, по всему миру."
 PAGES.append(dict(
