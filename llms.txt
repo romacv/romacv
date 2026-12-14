@@ -1,6 +1,6 @@
 # Roman Resenchuk
 
-> Senior iOS/macOS engineer, on Apple platforms since 2011, and agentic AI developer. Proud to have worked on Paste, a 2026 App Store Awards finalist for Mac App of the Year and an App Store Editors' Choice. Ships native Swift and SwiftUI apps with AI features: Apple Intelligence, on-device models, AI search, MCP servers. Works AI-first, daily with Claude Code and Codex, and builds what coding agents need in a real codebase: agent harnesses (rules, skills, subagents, hooks), custom agents and guardrails. Actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
+> Senior iOS/macOS engineer, on Apple platforms since 2011, and agentic AI developer. Ships native Swift and SwiftUI apps with AI features: Apple Intelligence, on-device models, AI search, MCP servers. Works AI-first, daily with Claude Code and Codex, and builds what coding agents need in a real codebase: agent harnesses (rules, skills, subagents, hooks), custom agents and guardrails. Actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
 
 ## Resume
 - [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS Engineer, Agentic AI, on Apple platforms since 2011, actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
