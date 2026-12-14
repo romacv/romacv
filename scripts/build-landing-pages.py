@@ -46,7 +46,7 @@ def page(*, lang, path, title, desc, h1, sub, body, graph, alt_path, nav, footer
     <link rel="alternate" hreflang="x-default" href="{en_url}">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/css/style.css?v=20261215">
+    <link rel="stylesheet" href="/css/style.css?v=20261215b">
     <link rel="stylesheet" href="/css/landing.css?v=20261215">
     <title>{title}</title>
     {ld({"@context": "https://schema.org", "@graph": graph})}
@@ -105,10 +105,13 @@ NAV_EN = """                    <li><a href="/projects">All projects</a></li>
 NAV_RU = """                    <li><a href="/projects">Проекты</a></li>
                     <li><a href="/resume">Резюме</a></li>
                     <li><a href="/ru#contact">Контакты</a></li>"""
+GLOBE = '<svg class="globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>'
+
+
 def lang_switch(lang, en_url, ru_url):
-    en = '<span class="lang-current" aria-current="true">EN</span>' if lang == "en" else f'<a href="{en_url}" class="footer-link" hreflang="en" lang="en">EN</a>'
-    ru = '<span class="lang-current" aria-current="true">RU</span>' if lang == "ru" else f'<a href="{ru_url}" class="footer-link" hreflang="ru" lang="ru">RU</a>'
-    return f'<span class="lang-switch">{en}<span class="lang-sep">|</span>{ru}</span>'
+    if lang == "en":
+        return f'<a href="{ru_url}" class="footer-link lang-link" hreflang="ru" lang="ru" aria-label="Русская версия">{GLOBE}RU</a>'
+    return f'<a href="{en_url}" class="footer-link lang-link" hreflang="en" lang="en" aria-label="English version">{GLOBE}EN</a>'
 
 
 def footer(lang, en_url, ru_url):
@@ -392,7 +395,7 @@ def build_ru_home():
                  lambda m: ld({"@context": "https://schema.org", "@graph": graph}), src, count=1, flags=re.S)
     src = re.sub(r"<footer>.*?<br>Roman Resenchuk · Роман Ресенчук<br>",
                  lambda m: "<footer>" + footer("ru", "/", "/ru") + "<br>", src, count=1, flags=re.S)
-    assert "Roman Resenchuk · Роман Ресенчук" not in src and "lang-current" in src
+    assert "Roman Resenchuk · Роман Ресенчук" not in src and "lang-link" in src
     open(os.path.join(ROOT, "ru.html"), "w").write(src)
     print("wrote ru.html")
 
