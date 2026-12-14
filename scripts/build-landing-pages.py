@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate /ru and the four hire landing pages for resrom.com."""
-import json, os, sys
+"""Generate /ru (Russian copy of the home page) and the /hire, /ru/hire pages for resrom.com."""
+import json, os, re, sys
 
 ROOT = sys.argv[1]
 SITE = "https://www.resrom.com"
@@ -12,6 +12,7 @@ def ld(obj):
 
 
 def page(*, lang, path, title, desc, h1, sub, body, graph, alt_path, nav, footer_note):
+    intro, sections = split_body(body)
     url = SITE + path
     alt_lang = "en" if lang == "ru" else "ru"
     en_url = url if lang == "en" else SITE + alt_path
@@ -45,8 +46,8 @@ def page(*, lang, path, title, desc, h1, sub, body, graph, alt_path, nav, footer
     <link rel="alternate" hreflang="x-default" href="{en_url}">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/css/style.css?v=20261214">
-    <link rel="stylesheet" href="/css/landing.css?v=20261214">
+    <link rel="stylesheet" href="/css/style.css?v=20261215">
+    <link rel="stylesheet" href="/css/landing.css?v=20261215">
     <title>{title}</title>
     {ld({"@context": "https://schema.org", "@graph": graph})}
     <script type="module" src="/firebase-analytics.js"></script>
@@ -70,11 +71,23 @@ def page(*, lang, path, title, desc, h1, sub, body, graph, alt_path, nav, footer
 
     <main>
         <div class="container landing">
-            <article>
-                <h1>{h1}</h1>
-                <p class="landing-sub">{sub}</p>
-{body}
-            </article>
+            <section class="aboutme">
+                <h1 class="page-title">{h1}</h1>
+                <div class="row">
+                    <div class="col-xl-4 col-md-5 photo">
+                        <img src="/img/avatar3.jpg" class="img-fluid" alt="{'Роман Ресенчук' if lang == 'ru' else 'Roman Resenchuk'}">
+                    </div>
+                    <div class="col-xl-8 col-md-7">
+                        <p><strong>{sub}</strong></p>
+{intro}
+                        <div class="links">
+                            <a href="#contact" class="viewall">{'Связаться' if lang == 'ru' else 'Contact me'}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+{sections}
+            <hr>
         </div>
     </main>
 
@@ -92,9 +105,32 @@ NAV_EN = """                    <li><a href="/projects">All projects</a></li>
 NAV_RU = """                    <li><a href="/projects">Проекты</a></li>
                     <li><a href="/resume">Резюме</a></li>
                     <li><a href="/ru#contact">Контакты</a></li>"""
-GLOBE = '<svg class="globe" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-FOOT_EN = '<a href="/blog" class="footer-link">Blog</a> · <a href="{alt}" class="footer-link lang-link" hreflang="ru" lang="ru">' + GLOBE + 'Русский</a><br>Roman Resenchuk · Роман Ресенчук'
-FOOT_RU = '<a href="/blog" class="footer-link">Блог</a> · <a href="{alt}" class="footer-link lang-link" hreflang="en" lang="en">' + GLOBE + 'English</a><br>Роман Ресенчук · Roman Resenchuk'
+def lang_switch(lang, en_url, ru_url):
+    en = '<span class="lang-current" aria-current="true">EN</span>' if lang == "en" else f'<a href="{en_url}" class="footer-link" hreflang="en" lang="en">EN</a>'
+    ru = '<span class="lang-current" aria-current="true">RU</span>' if lang == "ru" else f'<a href="{ru_url}" class="footer-link" hreflang="ru" lang="ru">RU</a>'
+    return f'<span class="lang-switch">{en}<span class="lang-sep">|</span>{ru}</span>'
+
+
+def footer(lang, en_url, ru_url):
+    if lang == "ru":
+        links = '<a href="/blog" class="footer-link">Блог</a> · <a href="/ru/hire" class="footer-link">Нанять</a>'
+        names = "Роман Ресенчук · Roman Resenchuk"
+    else:
+        links = '<a href="/blog" class="footer-link">Blog</a> · <a href="/hire" class="footer-link">Hire me</a>'
+        names = "Roman Resenchuk · Роман Ресенчук"
+    return f"{links} · {lang_switch(lang, en_url, ru_url)}<br>{names}"
+
+
+def split_body(body):
+    """First block (before the first h2) is the intro next to the photo; each h2 starts a home-style section."""
+    parts = re.split(r"\n(?=\s*<h2)", body)
+    intro = "\n".join("        " + l for l in parts[0].split("\n"))
+    out = []
+    for part in parts[1:]:
+        anchor = '            <a id="contact"></a>\n' if part is parts[-1] else ""
+        out.append(f"{anchor}            <hr>\n            <section class=\"landing-sec\">\n{part}\n            </section>")
+    return intro, "\n".join(out)
+
 
 CONTACT_EN = """                <div class="contact-links">
                     <a href="/projects/contact"><img src="/img/envelope.svg" alt="">Contact form</a>
@@ -226,51 +262,139 @@ PAGES.append(dict(
     graph=[webpage(p, "Senior iOS/macOS & Agentic AI Engineer: ищу работу", "ru", desc), faq_ld(faq, p, "ru")],
 ))
 
-# ---------- RU: /ru profile ----------
-p = "/ru"
-desc = "Роман Ресенчук (Roman Resenchuk), Senior iOS/macOS & Agentic AI Engineer. В активном поиске работы: полная занятость, только удалённо, по всему миру. Платформы Apple с 2011 года: Swift, SwiftUI, AI-функции, MCP-серверы, ИИ-агенты."
-person_ru = {
-    "@type": "Person", "@id": f"{SITE}/#person", "name": "Роман Ресенчук", "alternateName": "Roman Resenchuk",
-    "jobTitle": "Senior iOS/macOS & Agentic AI Engineer", "url": SITE + "/", "image": f"{SITE}/img/avatar3.jpg",
-}
-PAGES.append(dict(
-    file="ru.html", lang="ru", path=p, alt_path="/",
-    title="Роман Ресенчук | Senior iOS/macOS &amp; Agentic AI Engineer", desc=desc.replace("&", "&amp;"),
-    h1="Роман Ресенчук",
-    sub="Senior iOS/macOS &amp; Agentic AI Engineer · Remote (worldwide)",
-    body=f"""                <p><strong>Я в активном поиске работы: полная занятость, только удалённо, по всему миру.</strong></p>
-                <p>Разрабатываю нативные приложения для iPhone, iPad и Mac с 2011 года, сейчас на Swift и SwiftUI. Последнее время занимаюсь AI-функциями в приложениях и агентной разработкой: собственные агенты Claude Code, обвязка для агентов и MCP-серверы. До выхода iOS 26 и macOS 26 делал большой рефакторинг приложений для iOS и macOS под Liquid Glass.</p>
-                <h2>Опыт</h2>
-                <ul>
-                    <li>Paste, Senior iOS/macOS Developer, Agentic AI (2025–2026): on-device AI-функции, Power Search, агенты Claude Code в работе команды, Paste MCP, редизайн Paste 6 под Liquid Glass.</li>
-                    <li>X-Chess &amp; X-Checkers, Senior iOS Developer (2024–2025).</li>
-                    <li>585 Gold, Lead iOS Developer (2023–2024): команда до 7 человек, переход на SwiftUI и фиче-модули.</li>
-                    <li>ONDOC, Lead iOS Developer (2022–2023): 30+ white-label приложений.</li>
-                    <li>Tapcentive, Flyp, Ready for Sky, FreshOffice (2011–2021).</li>
-                </ul>
-                <p><a href="/resume">Полное резюме (на английском)</a></p>
-                <h2>Проекты</h2>
-                <ul>
-                    <li><a href="/project?name=cloudshots">CloudShots</a>: менеджер скриншотов для iPhone, iPad, Mac и Apple Watch с поиском по тексту.</li>
-                    <li><a href="/project?name=bettermonitor">Better Monitor</a>: внешний монитор как встроенный экран Mac.</li>
-                    <li><a href="https://github.com/romacv/marcus-source-code">Marcus</a>: open source MCP-сервер памяти.</li>
-                    <li><a href="/projects">Все проекты</a></li>
-                </ul>
-                <p><a href="/ru/hire">Нанять: iOS/macOS-разработка и ИИ-агенты</a></p>
-                <a id="contact"></a>
-                <h2>Контакты</h2>
-{CONTACT_RU}""",
-    graph=[{"@type": "ProfilePage", "@id": f"{SITE}/ru#profile", "url": f"{SITE}/ru", "inLanguage": "ru",
-            "dateModified": "2026-12-14", "isPartOf": {"@id": f"{SITE}/#website"}, "mainEntity": person_ru}],
-))
-
 for d in PAGES:
     nav = (NAV_RU if d["lang"] == "ru" else NAV_EN).replace("{alt}", d["alt_path"])
-    foot = FOOT_RU if d["lang"] == "ru" else FOOT_EN
-    foot = foot.replace("{alt}", d["alt_path"])
+    en_url = d["path"] if d["lang"] == "en" else d["alt_path"]
+    ru_url = d["path"] if d["lang"] == "ru" else d["alt_path"]
+    foot = footer(d["lang"], en_url, ru_url)
     html = page(lang=d["lang"], path=d["path"], title=d["title"], desc=d["desc"], h1=d["h1"], sub=d["sub"],
                 body=d["body"], graph=d["graph"], alt_path=d["alt_path"], nav=nav, footer_note=foot)
     out = os.path.join(ROOT, d["file"])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html)
     print("wrote", d["file"])
+
+
+# ---------- /ru: Russian copy of the home page, same design ----------
+RU_DESC = "Роман Ресенчук (Roman Resenchuk), Senior iOS/macOS &amp; Agentic AI Engineer. В активном поиске работы: полная занятость, только удалённо, по всему миру. Платформы Apple с 2011 года: Swift, SwiftUI, AI-функции, MCP-серверы, ИИ-агенты."
+EN_DESC = "Roman Resenchuk, Senior iOS/macOS &amp; Agentic AI Engineer, actively looking for a full-time role, remote worldwide. On Apple platforms since 2011: Swift, SwiftUI, AI features, MCP servers, coding agents."
+RU_TITLE = "Роман Ресенчук | Senior iOS/macOS &amp; Agentic AI Engineer"
+EN_TITLE = "Roman Resenchuk | Senior iOS/macOS &amp; Agentic AI Engineer"
+RU_HOME = [
+    ('<html lang="en">', '<html lang="ru">'),
+    ('content="senior iOS engineer, senior iOS developer, macOS engineer, iOS developer resume, remote iOS engineer, Apple Intelligence developer, agentic AI developer, coding agents, Claude Code, Codex, Cursor, MCP server, Model Context Protocol, Foundation Models, Core ML, Swift, SwiftUI, Swift Concurrency, AppKit"',
+     'content="Роман Ресенчук, iOS-разработчик, senior iOS-разработчик, macOS-разработчик, удалённая работа iOS, разработчик ИИ-агентов, агентная разработка, Claude Code, Codex, MCP-сервер, Swift, SwiftUI, AppKit"'),
+    (EN_DESC, RU_DESC),
+    ('<meta property="og:site_name" content="Roman Resenchuk">', '<meta property="og:site_name" content="Роман Ресенчук">'),
+    ('content="en_US"', 'content="ru_RU"'),
+    ('<meta property="og:url" content="https://www.resrom.com/">', '<meta property="og:url" content="https://www.resrom.com/ru">'),
+    ('<meta name="twitter:url" content="https://www.resrom.com/">', '<meta name="twitter:url" content="https://www.resrom.com/ru">'),
+    ('<link rel="canonical" href="https://www.resrom.com/">', '<link rel="canonical" href="https://www.resrom.com/ru">'),
+    (EN_TITLE, RU_TITLE),
+    ('<meta property="og:image:alt" content="Roman Resenchuk">', '<meta property="og:image:alt" content="Роман Ресенчук">'),
+    ('<a href="/">\n                    <h1>Roman Resenchuk<small>', '<a href="/ru">\n                    <h1>Роман Ресенчук<small>'),
+    ('<li><a href="/projects">All projects</a></li>', '<li><a href="/projects">Проекты</a></li>'),
+    ('<li><a href="/resume">Resume</a></li>', '<li><a href="/resume">Резюме</a></li>'),
+    ('<li><a href="/#about">About me</a></li>', '<li><a href="/ru#about">Обо мне</a></li>'),
+    ('<li><a href="/#contact">Contact me</a></li>', '<li><a href="/ru#contact">Контакты</a></li>'),
+    ('<h2>About me</h2>', '<h2>Обо мне</h2>'),
+    ('class="img-fluid" alt="Roman Resenchuk"', 'class="img-fluid" alt="Роман Ресенчук"'),
+    ("""<p><strong>Senior iOS/macOS engineer and agentic AI developer.</strong> I have been building native
+                            apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI. I am actively looking for a
+                            full-time role, remote worldwide only.</p>""",
+     """<p><strong>Senior iOS/macOS-инженер и разработчик ИИ-агентов.</strong> С 2011 года делаю нативные
+                            приложения для iPhone, iPad и Mac, сейчас на Swift и SwiftUI. Я в активном поиске работы:
+                            полная занятость, только удалённо, по всему миру.</p>"""),
+    ("""<p>Lately I have focused on AI features and agentic development. I build AI features into iOS and
+                            macOS apps, and agent tooling: custom Claude Code agents, harnesses and MCP servers. Ahead of the
+                            iOS 26 and macOS 26 launch I did large Liquid Glass refactors of iOS and macOS apps. I have
+                            brought custom agents into a team's daily workflow and helped launch an app's built-in MCP
+                            server. Some of my tools are open source, and I write about this work in the
+                            <a href="/blog">blog</a>.</p>""",
+     """<p>Последнее время занимаюсь AI-функциями и агентной разработкой. Встраиваю AI-функции в приложения
+                            для iOS и macOS и делаю инструменты для агентов: собственные агенты Claude Code, обвязку для них
+                            и MCP-серверы. До выхода iOS 26 и macOS 26 делал большой рефакторинг приложений для iOS
+                            и macOS под Liquid Glass. Встроил собственных агентов в ежедневную работу команды и участвовал в
+                            запуске MCP-сервера внутри приложения. Часть моих инструментов в open source, а о работе пишу в
+                            <a href="/blog">блоге</a>.</p>"""),
+    ("""<p>Earlier I led iOS teams of up to 7, moved a large app to SwiftUI with MVVM+C and feature
+                            modules, set up CI/CD and shipped 100+ iOS apps. I also ship my own apps, such as CloudShots
+                            and Better Monitor, from design to the App Store.</p>""",
+     """<p>Раньше руководил iOS-командами до 7 человек, перевёл большое приложение на SwiftUI с MVVM+C и
+                            фиче-модулями, настроил CI/CD и выпустил 100+ iOS-приложений. Ещё выпускаю свои приложения,
+                            например CloudShots и Better Monitor, от дизайна до App Store.</p>"""),
+    ('<a href="#contact" class="viewall">Hire me</a>', '<a href="#contact" class="viewall">Нанять</a>'),
+    ('<h2>What I build</h2>', '<h2>Что я делаю</h2>'),
+    ("""<p>My main expertise is native iOS and macOS development: apps for iPhone, iPad, Mac and Apple
+                    Watch, from concept to App Store release, with AI features. I also build the rest of a product: Android apps, web frontends,
+                    backends on Firebase and Cloudflare Workers, serverless functions and databases. And I do
+                    agentic AI development: agent harnesses, custom coding agents, MCP servers and LLM API
+                    integrations.</p>""",
+     """<p>Моя основная экспертиза: нативная разработка под iOS и macOS, приложения для iPhone, iPad, Mac и
+                    Apple Watch от идеи до релиза в App Store, с AI-функциями. Делаю и остальные части продукта:
+                    Android-приложения, веб-фронтенд, бэкенд на Firebase и Cloudflare Workers, serverless-функции и базы
+                    данных. И занимаюсь агентной разработкой: обвязка для агентов, собственные агенты для разработки,
+                    MCP-серверы и интеграции с LLM API.</p>"""),
+    ('<a href="/hire#apple" class="build-card-link">Mobile apps</a>', '<a href="/ru/hire#apple" class="build-card-link">Мобильные приложения</a>'),
+    ('<p>iPhone, iPad and Apple Watch apps, widgets and subscriptions.</p>', '<p>Приложения для iPhone, iPad и Apple Watch, виджеты и подписки.</p>'),
+    ('<a href="/hire#apple" class="build-card-link">macOS apps</a>', '<a href="/ru/hire#apple" class="build-card-link">Приложения для macOS</a>'),
+    ('<p>macOS apps of any scale, from utilities to complex products.</p>', '<p>Приложения для macOS любого масштаба, от утилит до сложных продуктов.</p>'),
+    ('<a href="/hire#agents" class="build-card-link">AI agents</a>', '<a href="/ru/hire#agents" class="build-card-link">ИИ-агенты</a>'),
+    ('<p>Agent harnesses, custom coding agents and MCP servers.</p>', '<p>Обвязка для агентов, собственные агенты для разработки и MCP-серверы.</p>'),
+    ('aria-label="Previous"', 'aria-label="Назад"'),
+    ('aria-label="Next"', 'aria-label="Вперёд"'),
+    ('aria-label="What I build slides"', 'aria-label="Слайды: что я делаю"'),
+    ('aria-label="Show Mobile apps"', 'aria-label="Показать: мобильные приложения"'),
+    ('aria-label="Show macOS apps"', 'aria-label="Показать: приложения для macOS"'),
+    ('aria-label="Show AI agents"', 'aria-label="Показать: ИИ-агенты"'),
+    ('<h2>Top projects</h2>', '<h2>Лучшие проекты</h2>'),
+    ('href="project?name=', 'href="/project?name='),
+    ('<a href="projects" class="viewall">SHOW ALL PROJECTS</a>', '<a href="/projects" class="viewall">ВСЕ ПРОЕКТЫ</a>'),
+    ('<h2>Skills</h2>', '<h2>Навыки</h2>'),
+    ('<h3>Platforms</h3>', '<h3>Платформы</h3>'),
+    ('<h3>Languages</h3>', '<h3>Языки</h3>'),
+    ('<h3>Backend</h3>', '<h3>Бэкенд</h3>'),
+    ('<h3>Frameworks</h3>', '<h3>Фреймворки</h3>'),
+    ('<h3>Tools</h3>', '<h3>Инструменты</h3>'),
+    ('<h3>AI tools</h3>', '<h3>AI-инструменты</h3>'),
+    ('<span>Web</span>', '<span>Веб</span>'),
+    ('<span>Serverless functions</span>', '<span>Serverless-функции</span>'),
+    ('<span>Databases</span>', '<span>Базы данных</span>'),
+    ('<span>AI agents</span>', '<span>ИИ-агенты</span>'),
+    ('<span>Local LLMs</span>', '<span>Локальные LLM</span>'),
+    ('<h2 style="text-align: center;">CONTACT ME</h2>', '<h2 style="text-align: center;">КОНТАКТЫ</h2>'),
+    ('<p>I am open to work and looking for:</p>', '<p>Открыт к работе и ищу:</p>'),
+    ('<li>· A Senior iOS/macOS &amp; Agentic AI Engineer role</li>', '<li>· Позицию Senior iOS/macOS &amp; Agentic AI Engineer</li>'),
+    ('<li>· Full-time, remote worldwide</li>', '<li>· Полную занятость, удалённо, по всему миру</li>'),
+    ('<li>· Native apps for iPhone, iPad and Mac</li>', '<li>· Работу над нативными приложениями для iPhone, iPad и Mac</li>'),
+    ('<li>· AI features in apps, MCP and coding agents</li>', '<li>· Работу с AI-функциями в приложениях, MCP и агентами</li>'),
+    ("""<p style="text-align: center;">If your team builds for Apple platforms, let's talk.</p>""",
+     """<p style="text-align: center;">Если ваша команда делает продукты для платформ Apple, давайте поговорим.</p>"""),
+    ('<img src="img/envelope.svg" alt="Contact form">\n                                Contact form',
+     '<img src="img/envelope.svg" alt="Форма связи">\n                                Форма связи'),
+    ('<img src="img/resume.svg" alt="resume">\n                                My Resume',
+     '<img src="img/resume.svg" alt="Резюме">\n                                Резюме (англ.)'),
+]
+
+
+def build_ru_home():
+    src = open(os.path.join(ROOT, "index.html")).read()
+    for en, ru in RU_HOME:
+        assert en in src, f"index.html changed, update RU_HOME: {en[:70]!r}"
+        src = src.replace(en, ru)
+    # structured data: Russian profile page about the same person
+    graph = [{"@type": "ProfilePage", "@id": f"{SITE}/ru#profile", "url": f"{SITE}/ru", "inLanguage": "ru",
+              "dateModified": "2026-12-15", "isPartOf": {"@id": f"{SITE}/#website"},
+              "mainEntity": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Роман Ресенчук",
+                             "alternateName": "Roman Resenchuk", "jobTitle": "Senior iOS/macOS & Agentic AI Engineer",
+                             "url": SITE + "/ru", "image": f"{SITE}/img/avatar3.jpg"}}]
+    src = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                 lambda m: ld({"@context": "https://schema.org", "@graph": graph}), src, count=1, flags=re.S)
+    src = re.sub(r"<footer>.*?<br>Roman Resenchuk · Роман Ресенчук<br>",
+                 lambda m: "<footer>" + footer("ru", "/", "/ru") + "<br>", src, count=1, flags=re.S)
+    assert "Roman Resenchuk · Роман Ресенчук" not in src and "lang-current" in src
+    open(os.path.join(ROOT, "ru.html"), "w").write(src)
+    print("wrote ru.html")
+
+
+build_ru_home()

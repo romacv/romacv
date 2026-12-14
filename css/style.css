@@ -3369,11 +3369,15 @@ main section.ai-summary .build-card h3 a.build-card-link {
 main section.ai-summary .build-card h3 a.build-card-link:hover {
   text-decoration: underline;
 }
-footer .lang-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+footer .lang-switch {
+  display: inline-block;
+  letter-spacing: 0.04em;
 }
-footer .lang-link .globe {
-  vertical-align: -2px;
+footer .lang-switch .lang-current {
+  color: #000000;
+  font-weight: 600;
+}
+footer .lang-switch .lang-sep {
+  color: #cccccc;
+  margin: 0 0.45em;
 }

@@ -16,44 +16,45 @@ header .logo a .logo-name small {
   color: #888888;
   text-transform: none;
 }
-main .landing article {
-  max-width: 760px;
-  margin: 2em auto 3em;
-  line-height: 1.6;
-}
-main .landing h1 {
-  font-size: 1.9em;
+main .landing h1.page-title {
+  text-align: center;
   font-weight: 600;
-  line-height: 1.25;
-  margin-bottom: 0.4em;
-}
-main .landing .landing-sub {
-  font-size: 1.1em;
-  font-weight: 600;
-  margin-bottom: 1.5em;
-}
-main .landing h2 {
-  font-size: 1.35em;
-  font-weight: 600;
-  margin: 1.6em 0 0.6em;
   text-transform: none;
-  text-align: left;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 1em;
 }
-main .landing h3 {
-  font-size: 1.05em;
+@media (max-width: 575px) {
+  main .landing h1.page-title { font-size: 1.5rem; }
+}
+main .landing section.landing-sec {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 8px 0 16px;
+}
+main .landing section.landing-sec h2 {
+  text-transform: none;
+}
+main .landing section.landing-sec p,
+main .landing section.landing-sec li {
+  font-size: 17px;
+}
+main .landing section.landing-sec h3 {
+  font-size: 1.1rem;
   font-weight: 600;
-  margin: 1.1em 0 0.3em;
+  margin: 1.2em 0 0.3em;
 }
-main .landing ul { padding-left: 1.2em; list-style: disc; }
-main .landing li { margin-bottom: 0.4em; }
-main .landing a { text-decoration: underline; }
+main .landing section.landing-sec ul { padding-left: 1.25em; list-style: disc; }
+main .landing section.landing-sec li { margin-bottom: 0.4em; }
+main .landing section.landing-sec a { text-decoration: underline; }
 main .landing .contact-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5em 1.5em;
   margin: 1em 0;
 }
-main .landing .contact-links a {
+main .landing section.landing-sec .contact-links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
