@@ -3369,3 +3369,11 @@ main section.ai-summary .build-card h3 a.build-card-link {
 main section.ai-summary .build-card h3 a.build-card-link:hover {
   text-decoration: underline;
 }
+footer .lang-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+footer .lang-link .globe {
+  vertical-align: -2px;
+}

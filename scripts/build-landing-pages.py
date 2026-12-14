@@ -88,14 +88,13 @@ def page(*, lang, path, title, desc, h1, sub, body, graph, alt_path, nav, footer
 
 NAV_EN = """                    <li><a href="/projects">All projects</a></li>
                     <li><a href="/resume">Resume</a></li>
-                    <li><a href="/#contact">Contact me</a></li>
-                    <li><a href="{alt}" hreflang="ru" lang="ru">RU</a></li>"""
+                    <li><a href="/#contact">Contact me</a></li>"""
 NAV_RU = """                    <li><a href="/projects">Проекты</a></li>
                     <li><a href="/resume">Резюме</a></li>
-                    <li><a href="/ru#contact">Контакты</a></li>
-                    <li><a href="{alt}" hreflang="en" lang="en">EN</a></li>"""
-FOOT_EN = '<a href="/blog" class="footer-link">Blog</a><br>Roman Resenchuk · Роман Ресенчук'
-FOOT_RU = '<a href="/blog" class="footer-link">Блог</a><br>Роман Ресенчук · Roman Resenchuk'
+                    <li><a href="/ru#contact">Контакты</a></li>"""
+GLOBE = '<svg class="globe" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+FOOT_EN = '<a href="/blog" class="footer-link">Blog</a> · <a href="{alt}" class="footer-link lang-link" hreflang="ru" lang="ru">' + GLOBE + 'Русский</a><br>Roman Resenchuk · Роман Ресенчук'
+FOOT_RU = '<a href="/blog" class="footer-link">Блог</a> · <a href="{alt}" class="footer-link lang-link" hreflang="en" lang="en">' + GLOBE + 'English</a><br>Роман Ресенчук · Roman Resenchuk'
 
 CONTACT_EN = """                <div class="contact-links">
                     <a href="/projects/contact"><img src="/img/envelope.svg" alt="">Contact form</a>
@@ -331,6 +330,7 @@ PAGES.append(dict(
 for d in PAGES:
     nav = (NAV_RU if d["lang"] == "ru" else NAV_EN).replace("{alt}", d["alt_path"])
     foot = FOOT_RU if d["lang"] == "ru" else FOOT_EN
+    foot = foot.replace("{alt}", d["alt_path"])
     html = page(lang=d["lang"], path=d["path"], title=d["title"], desc=d["desc"], h1=d["h1"], sub=d["sub"],
                 body=d["body"], graph=d["graph"], alt_path=d["alt_path"], nav=nav, footer_note=foot)
     out = os.path.join(ROOT, d["file"])
