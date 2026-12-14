@@ -1,0 +1,63 @@
+header .logo a .logo-name {
+  display: block;
+  margin-bottom: 0;
+  text-transform: uppercase;
+  font-size: 1.25em;
+  font-weight: 600;
+  text-align: center;
+  color: inherit;
+}
+@media (min-width: 768px) {
+  header .logo a .logo-name { text-align: left; }
+}
+header .logo a .logo-name small {
+  display: block;
+  font-size: 0.5em;
+  color: #888888;
+  text-transform: none;
+}
+main .landing article {
+  max-width: 760px;
+  margin: 2em auto 3em;
+  line-height: 1.6;
+}
+main .landing h1 {
+  font-size: 1.9em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0.4em;
+}
+main .landing .landing-sub {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 1.5em;
+}
+main .landing h2 {
+  font-size: 1.35em;
+  font-weight: 600;
+  margin: 1.6em 0 0.6em;
+  text-transform: none;
+  text-align: left;
+}
+main .landing h3 {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 1.1em 0 0.3em;
+}
+main .landing ul { padding-left: 1.2em; list-style: disc; }
+main .landing li { margin-bottom: 0.4em; }
+main .landing a { text-decoration: underline; }
+main .landing .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.5em;
+  margin: 1em 0;
+}
+main .landing .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+main .landing .contact-links img { width: 20px; height: 20px; }

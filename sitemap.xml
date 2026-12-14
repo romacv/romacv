@@ -2,21 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.resrom.com/</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://www.resrom.com/projects</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.resrom.com/resume</loc>
-        <lastmod>2026-12-10</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.resrom.com/ru</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.resrom.com/ios-macos-developer</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.resrom.com/ai-agent-engineer</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://www.resrom.com/ru/ios-macos-developer</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://www.resrom.com/ru/ai-agent-engineer</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://www.resrom.com/project?name=bettermonitor</loc>

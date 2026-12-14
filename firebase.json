@@ -96,6 +96,15 @@
             "value": "public, max-age=604800, stale-while-revalidate=86400"
           }
         ]
+      },
+      {
+        "source": "/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf",
+        "headers": [
+          {
+            "key": "Link",
+            "value": "<https://www.resrom.com/resume>; rel=\"canonical\""
+          }
+        ]
       }
     ]
   },

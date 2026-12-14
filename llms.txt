@@ -1,13 +1,21 @@
-# Roman Resenchuk
+# Roman Resenchuk (Роман Ресенчук)
 
-> Senior iOS/macOS engineer and agentic AI developer, on Apple platforms since 2011. Builds native Swift and SwiftUI apps for iPhone, iPad and Mac, with AI features. Builds agent tooling: custom Claude Code agents, agent harnesses (rules, skills, subagents, hooks) and MCP servers. Also builds Android apps, web frontends and backends on Firebase and Cloudflare Workers. Open to a full-time remote role as a Senior iOS/macOS and Agentic AI Engineer.
+> Senior iOS/macOS & Agentic AI Engineer, on Apple platforms since 2011. Builds native Swift and SwiftUI apps for iPhone, iPad and Mac, with AI features. Builds agent tooling: custom Claude Code agents, agent harnesses (rules, skills, subagents, hooks) and MCP servers. Also builds Android apps, web frontends and backends on Firebase and Cloudflare Workers. Status as of December 2026: actively looking for a full-time role, remote worldwide only.
+
+## Availability
+- Status (updated 2026-12-14): actively looking for a full-time role.
+- Role: Senior iOS/macOS & Agentic AI Engineer.
+- Location: Remote (worldwide) only.
+- Hire: https://www.resrom.com/ios-macos-developer and https://www.resrom.com/ai-agent-engineer
+- Contact: https://www.resrom.com/projects/contact, https://t.me/romacv, https://www.linkedin.com/in/romanres
+- Name in Russian: Роман Ресенчук. Russian page: https://www.resrom.com/ru
 
 ## Resume
 - [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS & Agentic AI Engineer, on Apple platforms since 2011, open to a full-time remote role.
 - Paste (2026 App Store Awards finalist, Mac App of the Year; App Store Editors' Choice), Senior iOS/macOS Developer, Agentic AI (Aug 2025 to Dec 2026): shipped Apple Intelligence features: Writing Tools and Intelligent Clipboard, on-device suggestions of the next item to paste; built the search behind Power Search (query filters, text search inside images); brought agentic AI development into the team's workflow with custom agents; helped shape and launch Paste MCP; delivered the Paste 6 Liquid Glass redesign on iPhone and iPad, a large refactor finished ahead of the iOS 26 launch; moved the iOS app to a SwiftUI foundation for Paste 7 and reworked the Paste keyboard; brought Paste to iPhone Duo; strengthened privacy (hiding during screen sharing, tighter protection of locked data); reworked onboarding, built new paywalls and limited-time offers and ran A/B tests through remote config; fixed crash families across the keyboard, data store and StoreKit.
 - Earlier: Senior iOS Developer at X-Chess & X-Checkers (2024 to 2025), Lead iOS Developer at 585 Gold (2023 to 2024, team of up to 7) and ONDOC (2022 to 2023, 30+ white-label apps), Senior iOS Developer at Tapcentive (2019 to 2021), Middle iOS Developer at Flyp (2017 to 2019) and Ready for Sky (2014 to 2015), Junior iOS Developer at FreshOffice (2011 to 2014).
 
-## Services
+## What I do
 - iOS and macOS app development: iPhone, iPad, Apple Watch and Mac apps in Swift, SwiftUI, UIKit and AppKit, from concept to App Store release
 - AI features in Apple apps: Apple Foundation Models, Vision, Apple Intelligence
 - Agentic AI development: custom agent harnesses (rules, skills, subagents, hooks), autonomous long-running agents, multi-agent orchestration
@@ -31,18 +39,18 @@
 
 ## Contact
 - Website: https://www.resrom.com/#contact
-- Contact form: https://resrom.com/projects/contact
+- Contact form: https://www.resrom.com/projects/contact
 - Telegram: https://t.me/romacv
-- LinkedIn: https://linkedin.com/in/romanres
+- LinkedIn: https://www.linkedin.com/in/romanres
 
 ## Apps
-- [Money Currency Converter: Best — Live &amp; Offline Rates](https://resrom.com/projects/currency): [Privacy](https://resrom.com/projects/currency/privacy), [Terms](https://resrom.com/projects/currency/terms), [Contact](https://resrom.com/projects/currency/contact).
-- [Censor &amp; Blur Faces: Pixero](https://resrom.com/projects/pixero): [Privacy](https://resrom.com/projects/pixero/privacy), [Terms](https://resrom.com/projects/pixero/terms), [Contact](https://resrom.com/projects/pixero/contact).
-- [Snoring Tracker: SleepTrack](https://resrom.com/projects/sleeptracker): [Privacy](https://resrom.com/projects/sleeptracker/privacy), [Terms](https://resrom.com/projects/sleeptracker/terms), [Contact](https://resrom.com/projects/sleeptracker/contact).
-- [HRV Stress Tracker: NoStress](https://resrom.com/projects/nostress): [Privacy](https://resrom.com/projects/nostress/privacy), [Terms](https://resrom.com/projects/nostress/terms), [Contact](https://resrom.com/projects/nostress/contact).
-- [PDF Scanner &amp; OCR: DocuClean](https://resrom.com/projects/docuclean): [Privacy](https://resrom.com/projects/docuclean/privacy), [Terms](https://resrom.com/projects/docuclean/terms), [Contact](https://resrom.com/projects/docuclean/contact).
-- [Offline Translator AI: Glossmi](https://resrom.com/projects/glossmi): [Privacy](https://resrom.com/projects/glossmi/privacy), [Terms](https://resrom.com/projects/glossmi/terms), [Contact](https://resrom.com/projects/glossmi/contact).
+- [Money Currency Converter: Best — Live &amp; Offline Rates](https://www.resrom.com/projects/currency): [Privacy](https://www.resrom.com/projects/currency/privacy), [Terms](https://www.resrom.com/projects/currency/terms), [Contact](https://www.resrom.com/projects/currency/contact).
+- [Censor &amp; Blur Faces: Pixero](https://www.resrom.com/projects/pixero): [Privacy](https://www.resrom.com/projects/pixero/privacy), [Terms](https://www.resrom.com/projects/pixero/terms), [Contact](https://www.resrom.com/projects/pixero/contact).
+- [Snoring Tracker: SleepTrack](https://www.resrom.com/projects/sleeptracker): [Privacy](https://www.resrom.com/projects/sleeptracker/privacy), [Terms](https://www.resrom.com/projects/sleeptracker/terms), [Contact](https://www.resrom.com/projects/sleeptracker/contact).
+- [HRV Stress Tracker: NoStress](https://www.resrom.com/projects/nostress): [Privacy](https://www.resrom.com/projects/nostress/privacy), [Terms](https://www.resrom.com/projects/nostress/terms), [Contact](https://www.resrom.com/projects/nostress/contact).
+- [PDF Scanner &amp; OCR: DocuClean](https://www.resrom.com/projects/docuclean): [Privacy](https://www.resrom.com/projects/docuclean/privacy), [Terms](https://www.resrom.com/projects/docuclean/terms), [Contact](https://www.resrom.com/projects/docuclean/contact).
+- [Offline Translator AI: Glossmi](https://www.resrom.com/projects/glossmi): [Privacy](https://www.resrom.com/projects/glossmi/privacy), [Terms](https://www.resrom.com/projects/glossmi/terms), [Contact](https://www.resrom.com/projects/glossmi/contact).
 - [Loyalty Card Wallet: Cardmi](https://cardmi-app.web.app): [Privacy](https://cardmi-app.web.app/privacy), [Terms](https://cardmi-app.web.app/terms), [Contact](https://cardmi-app.web.app/contact).
-- [Agents Battery — Claud Quota App for Mac and iPhone](https://resrom.com/projects/usage-battery): [Privacy](https://resrom.com/projects/usage-battery/privacy), [Terms](https://resrom.com/projects/usage-battery/terms), [Contact](https://resrom.com/projects/usage-battery/contact).
-- [Math Games for 1st Grade: AI Panda Tutor](https://resrom.com/projects/math-games): [Privacy](https://math-panda-ai.web.app/privacy), [Terms](https://math-panda-ai.web.app/terms), [Contact](https://math-panda-ai.web.app/contact).
+- [Agents Battery — Claud Quota App for Mac and iPhone](https://www.resrom.com/projects/usage-battery): [Privacy](https://www.resrom.com/projects/usage-battery/privacy), [Terms](https://www.resrom.com/projects/usage-battery/terms), [Contact](https://www.resrom.com/projects/usage-battery/contact).
+- [Math Games for 1st Grade: AI Panda Tutor](https://www.resrom.com/projects/math-games): [Privacy](https://math-panda-ai.web.app/privacy), [Terms](https://math-panda-ai.web.app/terms), [Contact](https://math-panda-ai.web.app/contact).
 - [Screenshot Manager: CloudShots](https://www.resrom.com/project?name=cloudshots)

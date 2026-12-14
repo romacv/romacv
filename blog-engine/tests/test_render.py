@@ -155,3 +155,12 @@ def test_reading_time_is_on_index_and_post():
     joined = "".join(str(v) for v in pages.values())
     assert joined.count("3 min read") >= 2
     assert '<ul class="blog-chips"><li>notes</li></ul>' in joined
+
+
+def test_post_has_author_box_linking_hire_pages_and_person_id():
+    files = render_site([TEXT], {"text-post": MEDIA["text-post"]}, SHELL)
+    page = files["blog/text-post.html"].decode()
+    assert '<aside class="blog-author">' in page
+    assert 'href="/ios-macos-developer"' in page and 'href="/ai-agent-engineer"' in page
+    posting = json_ld(page)[0]
+    assert posting["author"]["@id"] == "https://www.resrom.com/#person"
