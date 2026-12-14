@@ -1,9 +1,9 @@
 # Roman Resenchuk
 
-> Senior iOS and macOS developer since 2011 and agentic AI developer. Builds native Swift and SwiftUI apps, and custom AI agent harnesses, autonomous agents, multi-agent orchestration and MCP tool integrations. Actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
+> Senior iOS/macOS engineer, on Apple platforms since 2011, and agentic AI developer. Proud to have worked on Paste, a 2026 App Store Awards finalist for Mac App of the Year and an App Store Editors' Choice. Ships native Swift and SwiftUI apps with AI features: Apple Intelligence, on-device models, AI search, MCP servers. Works AI-first, daily with Claude Code and Codex, and builds what coding agents need in a real codebase: agent harnesses (rules, skills, subagents, hooks), custom agents and guardrails. Actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
 
 ## Resume
-- [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS & Agentic AI Developer, on Apple platforms since 2011, actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
+- [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS Engineer, Agentic AI, on Apple platforms since 2011, actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote.
 - Paste (2026 App Store Awards finalist, Mac App of the Year; App Store Editors' Choice), Senior iOS/macOS Developer, Agentic AI (Aug 2025 to Dec 2026): shipped Apple Intelligence features: Writing Tools to write, proofread, rewrite and refine text, and Intelligent Clipboard, on-device suggestions of the next item to paste; built the search behind Power Search (query filters, text search inside images); brought agentic AI development into the team's workflow with custom agents; helped shape and launch Paste MCP; built the Paste 6 Liquid Glass redesign on iPhone and iPad; moved the iOS app to a SwiftUI foundation for Paste 7 and reworked the Paste keyboard; brought Paste to iPhone Duo; strengthened privacy (hiding during screen sharing, tighter protection of locked data); reworked onboarding, built new paywalls and limited-time offers and ran A/B tests through remote config; fixed crash families across the keyboard, data store and StoreKit.
 - Earlier: Senior iOS Developer at X-Chess & X-Checkers (2024 to 2025), Lead iOS Developer at 585 Gold (2023 to 2024, team of up to 6) and ONDOC (2022 to 2023, 30+ white-label apps), Senior iOS Developer at Tapcentive (2019 to 2021), Middle iOS Developer at Flyp (2017 to 2019) and Ready for Sky (2014 to 2015), Junior iOS Developer at FreshOffice (2011 to 2014).
 
@@ -24,7 +24,7 @@
 - [All projects](https://www.resrom.com/projects)
 
 ## Blog
-- [Blog](https://www.resrom.com/blog): articles on iOS, macOS and agentic AI development (English)
+- [Blog](https://www.resrom.com/blog): articles on iOS, macOS and agentic AI development (English), including [Claude Code with an Xcode project](https://www.resrom.com/blog/how-to-use-claude-code-with-xcode-project), [AI code review for Swift pull requests](https://www.resrom.com/blog/ai-code-review-swift-pull-requests-github-actions) and [the Foundation Models framework in an iOS app](https://www.resrom.com/blog/how-to-use-foundation-models-framework-ios-app)
 - [RSS](https://www.resrom.com/blog/feed.xml)
 - [Blog llms.txt](https://www.resrom.com/blog/llms.txt): every post with its summary
 
