@@ -18,7 +18,7 @@
 ## What I do
 - iOS and macOS app development: iPhone, iPad, Apple Watch and Mac apps in Swift, SwiftUI, UIKit and AppKit, from concept to App Store release
 - AI features in Apple apps: Apple Foundation Models, Vision, Apple Intelligence
-- Agentic AI development: custom agent harnesses (rules, skills, subagents, hooks), autonomous long-running agents, multi-agent orchestration
+- Agentic AI development: custom agent harnesses (rules, skills, subagents, hooks), agent work with me in the loop: I own the design and verify every change with tests, code review and screenshot checks
 - Tool and MCP integrations: remote MCP servers, OAuth, Cloudflare Workers
 - The rest of a product: Android apps, web frontends, backends on Firebase and Cloudflare Workers, serverless functions, databases
 
