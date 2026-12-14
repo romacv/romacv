@@ -127,3 +127,11 @@ def test_three_image_run_uses_the_three_column_modifier_and_index_cover_takes_re
     files = render_site([TEXT], {"text-post": {"cover.jpg"}}, SHELL, {"text-post": (600, 900)})
     assert "cover.jpg" not in files["blog/text-post.html"].decode().split("</head>")[-1]
     assert 'width="600" height="900"' in files["blog/index.html"].decode()
+
+
+def test_fenced_code_block_keeps_lines_indentation_and_escapes_html():
+    from render import render_markdown
+    html = render_markdown("Intro.\n\n```swift\nfunc f() {\n    let a = 1 < 2\n    ## not a heading\n}\n```\n\nAfter.")
+    assert '<pre><code>func f() {\n    let a = 1 &lt; 2\n    ## not a heading\n}</code></pre>' in html
+    assert "<h2" not in html
+    assert html.startswith("<p>Intro.</p>") and html.endswith("<p>After.</p>")

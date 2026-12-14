@@ -77,8 +77,17 @@ def check_image(image):
             raise ContractError(f"images[].{key} must be a positive integer")
 
 
-def check_inline_images(body):
+def prose_lines(body):
+    in_code = False
     for line in body.split("\n"):
+        if line.strip().startswith("```"):
+            in_code = not in_code
+        elif not in_code:
+            yield line
+
+
+def check_inline_images(body):
+    for line in prose_lines(body):
         if not ANY_IMAGE.search(line):
             continue
         match = INLINE_IMAGE.match(line.strip())
@@ -136,7 +145,7 @@ def validate_post(data, slug):
 
 def inline_files(body):
     files = []
-    for line in body.split("\n"):
+    for line in prose_lines(body):
         match = INLINE_IMAGE.match(line.strip())
         if match and valid_image_file(match.group(2)):
             files.append(match.group(2))

@@ -89,3 +89,10 @@ def test_inline_image_without_dimensions_is_rejected():
     data = post(body="![Frame](1.jpg)", images=[{"src": "1.jpg", "alt": "Frame", "width": 800}])
     with pytest.raises(ContractError, match="width and height"):
         validate_post(data, "first-post")
+
+
+def test_image_syntax_inside_code_block_is_not_an_inline_image():
+    from contract import inline_files, check_inline_images
+    body = "```markdown\n![shot](missing-file.png) inside code\n```"
+    check_inline_images(body)
+    assert inline_files(body) == []

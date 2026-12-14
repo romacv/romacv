@@ -113,8 +113,21 @@ def parse_blocks(markdown):
             blocks.append(("figure", figure))
         figure = []
 
+    code = None
     for raw in markdown.split("\n"):
         line = raw.strip()
+        if code is not None:
+            if line.startswith("```"):
+                blocks.append(("pre", "\n".join(code)))
+                code = None
+            else:
+                code.append(raw.rstrip())
+            continue
+        if line.startswith("```"):
+            end_figure()
+            flush()
+            code = []
+            continue
         heading = HEADING.match(line)
         bullet = BULLET.match(line)
         numbered = NUMBERED.match(line)
@@ -146,6 +159,8 @@ def parse_blocks(markdown):
         else:
             end_figure()
             paragraph.append(line)
+    if code is not None:
+        blocks.append(("pre", "\n".join(code)))
     flush()
     end_figure()
     return blocks
@@ -213,6 +228,8 @@ def render_markdown(source, slug="", sizes=None):
             out.append(render_youtube(*content))
         elif kind in ("h2", "h3"):
             out.append(f'<{kind} id="{escape(heading_id(content))}">{render_inline(content)}</{kind}>')
+        elif kind == "pre":
+            out.append(f"<pre><code>{escape(content)}</code></pre>")
         elif kind in ("ul", "ol"):
             out.append(f"<{kind}>" + "".join(f"<li>{render_inline(item)}</li>" for item in content) + f"</{kind}>")
         else:
@@ -244,7 +261,7 @@ def markdown_faq(markdown):
             close()
             question = plain(content)
         elif question:
-            answer.append(" ".join(plain(item) for item in content) if kind in ("ul", "ol") else plain(content))
+            answer.append(" ".join(plain(item) for item in content) if kind in ("ul", "ol") else content if kind == "pre" else plain(content))
     close()
     return entries
 
