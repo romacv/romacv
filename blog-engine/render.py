@@ -87,6 +87,8 @@ def newest_first(posts):
 BULLET = re.compile(r"^[-*]\s+(.*)$")
 NUMBERED = re.compile(r"^\d+[.)]\s+(.*)$")
 HEADING = re.compile(r"^(#{2,3})\s+(.*)$")
+CODE_TITLE = re.compile(r'title="([^"]+)"')
+READING_WPM = 220
 INLINE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`")
 SAFE_HREF = re.compile(r"^(https?:|mailto:|/|#)", re.I)
 YOUTUBE_LINE = re.compile(r"^https://(?:youtu\.be/|www\.youtube\.com/watch\?v=|www\.youtube\.com/(shorts)/)([A-Za-z0-9_-]{11})$")
@@ -114,11 +116,12 @@ def parse_blocks(markdown):
         figure = []
 
     code = None
+    code_title = ""
     for raw in markdown.split("\n"):
         line = raw.strip()
         if code is not None:
             if line.startswith("```"):
-                blocks.append(("pre", "\n".join(code)))
+                blocks.append(("pre", ("\n".join(code), code_title)))
                 code = None
             else:
                 code.append(raw.rstrip())
@@ -127,6 +130,8 @@ def parse_blocks(markdown):
             end_figure()
             flush()
             code = []
+            title = CODE_TITLE.search(line)
+            code_title = title.group(1) if title else ""
             continue
         heading = HEADING.match(line)
         bullet = BULLET.match(line)
@@ -160,7 +165,7 @@ def parse_blocks(markdown):
             end_figure()
             paragraph.append(line)
     if code is not None:
-        blocks.append(("pre", "\n".join(code)))
+        blocks.append(("pre", ("\n".join(code), code_title)))
     flush()
     end_figure()
     return blocks
@@ -229,7 +234,9 @@ def render_markdown(source, slug="", sizes=None):
         elif kind in ("h2", "h3"):
             out.append(f'<{kind} id="{escape(heading_id(content))}">{render_inline(content)}</{kind}>')
         elif kind == "pre":
-            out.append(f"<pre><code>{escape(content)}</code></pre>")
+            text, title = content
+            label = f'<figcaption class="blog-code-title">{escape(title)}</figcaption>' if title else ""
+            out.append(f'<figure class="blog-code">{label}<pre><code>{escape(text)}</code></pre></figure>')
         elif kind in ("ul", "ol"):
             out.append(f"<{kind}>" + "".join(f"<li>{render_inline(item)}</li>" for item in content) + f"</{kind}>")
         else:
@@ -261,7 +268,7 @@ def markdown_faq(markdown):
             close()
             question = plain(content)
         elif question:
-            answer.append(" ".join(plain(item) for item in content) if kind in ("ul", "ol") else content if kind == "pre" else plain(content))
+            answer.append(" ".join(plain(item) for item in content) if kind in ("ul", "ol") else content[0] if kind == "pre" else plain(content))
     close()
     return entries
 
@@ -326,6 +333,11 @@ def render_video(post):
     )
 
 
+def reading_minutes(post):
+    words = len(re.findall(r"\S+", post["body"]))
+    return max(1, round(words / READING_WPM))
+
+
 def render_article(post, files):
     slug = post["slug"]
     kind = post_kind(post, files)
@@ -351,7 +363,7 @@ def render_article(post, files):
     tag_list = f'<ul class="blog-tags">{tag_list}</ul>' if tag_list else ""
     return (
         f'<article class="blog-post"><h1>{escape(post["title"])}</h1>'
-        f'<p class="blog-meta">By {AUTHOR}, <time datetime="{escape(post["publishedAt"])}">{format_post_date(post["publishedAt"])}</time>{updated}</p>'
+        f'<p class="blog-meta">By {AUTHOR}, <time datetime="{escape(post["publishedAt"])}">{format_post_date(post["publishedAt"])}</time>{updated} · {reading_minutes(post)} min read</p>'
         f'{video}{carousel}<div class="blog-body">{render_markdown(post["body"], slug, {image["src"]: image for image in post.get("images", [])})}{transcript}</div>'
         f"{tag_list}"
         '<p><a href="/blog" class="blog-back">All posts</a></p></article>'
@@ -449,13 +461,15 @@ def render_index(posts, media, shell, cover_sizes):
         slug = post["slug"]
         kind = post_kind(post, media[slug])
         href = f"/blog/{slug}"
+        chips = "".join(f"<li>{escape(tag)}</li>" for tag in post["tags"][:4])
+        chips = f'<ul class="blog-chips">{chips}</ul>' if chips else ""
         items.append(
             "<li>"
             f'<a href="{href}" class="blog-thumb">{img(media_path(slug, post["cover"]), post["title"], cover_sizes.get(slug), "blog-image")}</a>'
             '<div>'
             f'<a href="{href}" class="blog-title">{escape(post["title"])}</a>'
-            f'<time datetime="{escape(post["publishedAt"])}">{kind.capitalize()} · {format_post_date(post["publishedAt"])}</time>'
-            f'<span class="blog-description">{escape(post["description"])}</span></div></li>'
+            f'<time datetime="{escape(post["publishedAt"])}">{kind.capitalize()} · {format_post_date(post["publishedAt"])} · {reading_minutes(post)} min read</time>'
+            f'<span class="blog-description">{escape(post["description"])}</span>{chips}</div></li>'
         )
     content = f'<h1>Blog</h1><ul class="blog-list">{"".join(items)}</ul>'
     url = f"{SITE_URL}/blog"

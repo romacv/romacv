@@ -135,3 +135,23 @@ def test_fenced_code_block_keeps_lines_indentation_and_escapes_html():
     assert '<pre><code>func f() {\n    let a = 1 &lt; 2\n    ## not a heading\n}</code></pre>' in html
     assert "<h2" not in html
     assert html.startswith("<p>Intro.</p>") and html.endswith("<p>After.</p>")
+
+
+def test_code_block_title_becomes_a_filename_label():
+    from render import render_markdown, markdown_faq
+    html = render_markdown('```markdown title="AGENTS.md"\n# Rules\n```')
+    assert '<figure class="blog-code"><figcaption class="blog-code-title">AGENTS.md</figcaption><pre><code># Rules</code></pre></figure>' in html
+    assert '<figure class="blog-code"><pre><code>x</code></pre></figure>' in render_markdown("```\nx\n```")
+    assert markdown_faq("## FAQ\n\n### Q?\n\n```\ncode\n```") == [("Q?", "code")]
+
+
+def test_reading_time_is_on_index_and_post():
+    from render import reading_minutes
+    long = dict(TEXT, body=" ".join(["word"] * 660))
+    assert reading_minutes(long) == 3
+    assert reading_minutes(TEXT) == 1
+    site = render_site([long], {"text-post": ["cover.jpg"]}, SHELL)
+    pages = site if isinstance(site, dict) else dict(site)
+    joined = "".join(str(v) for v in pages.values())
+    assert joined.count("3 min read") >= 2
+    assert '<ul class="blog-chips"><li>notes</li></ul>' in joined
