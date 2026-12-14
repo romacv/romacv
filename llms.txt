@@ -1,6 +1,6 @@
 # Roman Resenchuk
 
-> Senior iOS/macOS engineer and agentic AI developer, on Apple platforms since 2011. Builds native Swift and SwiftUI apps for iPhone, iPad and Mac, with Apple Intelligence features and on-device models. Builds agent tooling: custom Claude Code agents, agent harnesses (rules, skills, subagents, hooks) and MCP servers. Also builds Android apps, web frontends and backends on Firebase and Cloudflare Workers. Open to a full-time remote role as a Senior iOS/macOS and Agentic AI Engineer.
+> Senior iOS/macOS engineer and agentic AI developer, on Apple platforms since 2011. Builds native Swift and SwiftUI apps for iPhone, iPad and Mac, with AI features. Builds agent tooling: custom Claude Code agents, agent harnesses (rules, skills, subagents, hooks) and MCP servers. Also builds Android apps, web frontends and backends on Firebase and Cloudflare Workers. Open to a full-time remote role as a Senior iOS/macOS and Agentic AI Engineer.
 
 ## Resume
 - [Resume](https://www.resrom.com/resume) ([PDF](https://www.resrom.com/Roman_Resenchuk_Senior_Software_Engineer_Resume.pdf)): Senior iOS/macOS & Agentic AI Engineer, on Apple platforms since 2011, open to a full-time remote role.
