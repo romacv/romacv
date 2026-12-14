@@ -1,15 +1,11 @@
 ```
-Open to work: actively looking for a full-time Senior iOS/macOS Engineer role with a focus on agentic AI development, remote. Resume: https://www.resrom.com/resume
-Last: Senior iOS/macOS Developer, Agentic AI at Paste (Denmark, remote), Aug 2025 – Dec 2026
+Senior iOS/macOS & Agentic AI Engineer. Actively looking for a full-time role, remote worldwide.
 
-Focus: high-performance, scalable, secure mobile apps. Really care about great UI/UX and architectures
-Strengths: best practices, clean architecture, mentoring, communication
-Since AI appeared, daily use of coding assistants and copilots to boost speed and quality
+Native apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI.
+AI features in iOS and macOS apps, custom Claude Code agents, agent harnesses and MCP servers.
+Led iOS teams of up to 7, shipped 100+ iOS apps.
 
-Working with me, you'll get:
-- responsible attitude
-- polite, clear communication
-- efficiency and compliance
-
-Hobbies: IT, AI, computers, travel & exploration, finances
+Site: https://www.resrom.com
+Resume: https://www.resrom.com/resume
+Hire: https://www.resrom.com/ios-macos-developer · https://www.resrom.com/ai-agent-engineer
 ```
