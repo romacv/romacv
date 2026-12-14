@@ -161,6 +161,6 @@ def test_post_has_author_box_linking_hire_pages_and_person_id():
     files = render_site([TEXT], {"text-post": MEDIA["text-post"]}, SHELL)
     page = files["blog/text-post.html"].decode()
     assert '<aside class="blog-author">' in page
-    assert 'href="/ios-macos-developer"' in page and 'href="/ai-agent-engineer"' in page
+    assert '<a href="/hire">Hire me</a>' in page
     posting = json_ld(page)[0]
     assert posting["author"]["@id"] == "https://www.resrom.com/#person"

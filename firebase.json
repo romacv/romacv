@@ -5,6 +5,26 @@
     "trailingSlash": false,
     "redirects": [
       {
+        "source": "/ios-macos-developer",
+        "destination": "/hire",
+        "type": 301
+      },
+      {
+        "source": "/ai-agent-engineer",
+        "destination": "/hire",
+        "type": 301
+      },
+      {
+        "source": "/ru/ios-macos-developer",
+        "destination": "/ru/hire",
+        "type": 301
+      },
+      {
+        "source": "/ru/ai-agent-engineer",
+        "destination": "/ru/hire",
+        "type": 301
+      },
+      {
         "source": "/contact",
         "destination": "/projects/contact",
         "type": 301

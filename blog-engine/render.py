@@ -368,7 +368,7 @@ def render_article(post, files):
         f'{video}{carousel}<div class="blog-body">{render_markdown(post["body"], slug, {image["src"]: image for image in post.get("images", [])})}{transcript}</div>'
         f"{tag_list}"
         f'<aside class="blog-author"><p><strong>{AUTHOR}</strong>, {escape(AUTHOR_TITLE)}, is looking for a full-time role, remote worldwide. '
-        '<a href="/ios-macos-developer">Hire an iOS/macOS developer</a> · <a href="/ai-agent-engineer">Hire an agentic AI engineer</a></p></aside>'
+        '<a href="/hire">Hire me</a></p></aside>'
         '<p><a href="/blog" class="blog-back">All posts</a></p></article>'
     )
 
