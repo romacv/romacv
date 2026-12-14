@@ -12,5 +12,4 @@ Working with me, you'll get:
 
 Site: https://www.resrom.com
 Resume: https://www.resrom.com/resume
-Hire: https://www.resrom.com/ios-macos-developer · https://www.resrom.com/ai-agent-engineer
 ```
