@@ -165,10 +165,6 @@
                     if (project.link.startsWith('https://t.me/')) {
                         link.className = 'project-action';
                         link.textContent = 'Try in Telegram';
-                    } else if (project.link.endsWith('.dmg')) {
-                        link.className = 'project-action';
-                        link.textContent = 'Download for Mac';
-                        link.removeAttribute('target');
                     } else {
                         const linkImg = document.createElement('img');
                         const isGitHub = project.link.includes('github.com');
@@ -177,6 +173,16 @@
                         link.appendChild(linkImg);
                     }
                     container.appendChild(link);
+                }
+
+                if (project.download) {
+                    const row = document.createElement('div');
+                    const download = document.createElement('a');
+                    download.className = 'project-action';
+                    download.href = project.download;
+                    download.textContent = 'Download for Mac';
+                    row.appendChild(download);
+                    container.appendChild(row);
                 }
             } catch (error) {
                 console.error('Error loading project details:', error);

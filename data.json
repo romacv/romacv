@@ -165,8 +165,9 @@
         "bettermonitor": {
             "title": "Better Monitor",
             "kind": "own",
-            "desc": "Better Monitor makes an external monitor feel like the Mac's built-in display, from the menu bar. It sets the monitor's hardware brightness over the display cable with DDC/CI and can follow the built-in display's brightness, turns on Retina (HiDPI) sharpness where macOS does not offer it, and brings the same scale steps from Larger to More space with a color profile picker. Free, with no account, no network requests and no analytics, in English and Russian. A notarized download for macOS 15 or later.",
-            "link": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
+            "desc": "Better Monitor makes an external monitor feel like the Mac's built-in display, from the menu bar. It sets the monitor's hardware brightness over the display cable with DDC/CI and can follow the built-in display's brightness, turns on Retina (HiDPI) sharpness where macOS does not offer it, and brings the same scale steps from Larger to More space with a color profile picker. Free, with no account, no network requests and no analytics, in English and Russian, for macOS 15 or later. The Mac App Store version dims in software; the notarized download adds DDC/CI brightness and Retina modes macOS does not offer.",
+            "link": "https://apps.apple.com/app/id6838265885",
+            "download": "https://bettermonitor.pages.dev/BetterMonitor.dmg",
             "platforms": "Mac menu bar",
             "stack": "Swift 6, SwiftUI, own MonitorKit Swift package, DDC/CI over IOAVService, CGVirtualDisplay for HiDPI modes, ColorSync, Core Graphics display modes, 54 tests",
             "myApp": 2,
