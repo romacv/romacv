@@ -31,18 +31,18 @@
 <main><div class="container"><article class="app-content">
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 2026-10-13</p>
+<p class="updated">Last updated: 2026-12-16</p>
 
-<p>Agents Battery displays Claud and Codx usage limits on Mac and iPhone, with iPad support and widgets. It has no server operated by us. Provider sign-ins and usage requests go directly to the Claud and Codx services; Claud usage numbers can also pass through your iCloud account.</p>
+<p>Agents Battery displays Claud and Codx usage limits on the Mac. It has no server operated by us. Provider sign-ins and usage requests go directly to the Claud and Codx services; Claud usage numbers can also pass through your iCloud account.</p>
 
 <h2>What stays on your device</h2>
 <ul>
-<li>Codx access and refresh tokens stay in the Keychain on the device where you sign in. Disconnecting a Codx account removes its token. Cached usage numbers, history and preferences use local system storage; an App Group shares usage numbers with widgets.</li>
+<li>Codx access and refresh tokens stay in the Keychain on the device where you sign in. Disconnecting a Codx account removes its token. Cached usage numbers, history and preferences use local system storage.</li>
 </ul>
 <h2>Network access</h2>
 <p>Claud on Mac: the app reads the sign-in already stored by your Claud CLI in the macOS Keychain, only to request usage and profile data from the Claud service over HTTPS. It never changes, refreshes or copies that sign-in.</p>
-<p>Codx on Mac and iPhone: you sign in to your Codx account through its own sign-in page in your browser (browser sign-in on Mac, device-code sign-in on iPhone). The app reads usage limits from the Codx usage service over HTTPS using its own locally stored token and refreshes the sign-in when needed. It does not read your Codx conversations.</p>
-<p>iCloud relay: Apple iCloud key-value storage carries Claud usage numbers from your Mac to your iPhone or iPad on the same iCloud account. Tokens never enter iCloud key-value storage or reach the iPhone through this relay. Codx tokens are not synced through iCloud.</p>
+<p>Codx: you sign in to your Codx account through its own sign-in page in your browser or with a device code. The app reads usage limits from the Codx usage service over HTTPS using its own locally stored token and refreshes the sign-in when needed. It does not read your Codx conversations.</p>
+<p>iCloud: the app saves Claud usage numbers to your own iCloud account (key-value storage and the app's private CloudKit database). Tokens never enter iCloud, and Codx tokens are not synced through it.</p>
 
 <h2>No third-party tracking</h2>
 <p>Agents Battery has no ads, no cross-app tracking and does not use the advertising identifier (IDFA). The app has no separate analytics or crash-reporting SDK.</p>
