@@ -3215,6 +3215,39 @@ main section.project a {
 main section.project a img {
   height: 64px;
 }
+main section.project .project-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 1.25em;
+}
+main section.project .project-links a {
+  margin-top: 0;
+}
+main section.project .project-links a.project-action {
+  display: inline-flex;
+  align-items: center;
+  height: 62px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+main section.project .project-links a img {
+  display: block;
+}
+@media (max-width: 575px) {
+  main section.project .project-links {
+    gap: 12px;
+  }
+  main section.project .project-links a.project-action {
+    height: 50px;
+    padding: 0 1em;
+    font-size: 1rem;
+  }
+  main section.project .project-links a img {
+    height: 52px;
+  }
+}
 
 footer {
   text-align: center;

@@ -32,7 +32,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile summary">
-    <link rel="stylesheet" href="css/style.css?v=20261214">
+    <link rel="stylesheet" href="css/style.css?v=20261216">
     <title>Project | Roman Resenchuk</title>
     <script type="module" src="firebase-analytics.js"></script>
 </head>
@@ -177,11 +177,15 @@
 
                 if (project.download) {
                     const row = document.createElement('div');
+                    row.className = 'project-links';
                     const download = document.createElement('a');
                     download.className = 'project-action';
                     download.href = project.download;
                     download.textContent = 'Download for Mac';
                     row.appendChild(download);
+                    if (project.link) {
+                        row.appendChild(container.lastElementChild);
+                    }
                     container.appendChild(row);
                 }
             } catch (error) {
