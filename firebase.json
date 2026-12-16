@@ -25,6 +25,11 @@
         "type": 301
       },
       {
+        "source": "/projects/usage-battery",
+        "destination": "/projects",
+        "type": 301
+      },
+      {
         "source": "/contact",
         "destination": "/projects/contact",
         "type": 301

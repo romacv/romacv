@@ -112,18 +112,6 @@
             "img": "usageguard",
             "cover": "usageguard.svg"
         },
-        "usagebattery": {
-            "title": "AI Limits: Agents Battery",
-            "kind": "own",
-            "desc": "A Mac menu bar app that shows Claud subscription usage as a battery: the current 5-hour session, the weekly limit and extra usage, with reset times. No data is collected by the developer.",
-            "link": "https://apps.apple.com/app/id6757597561",
-            "platforms": "Mac menu bar",
-            "stack": "SwiftUI, AppKit, a local Swift package, Keychain",
-            "myApp": 11,
-            "img": "usagebattery",
-            "page": "/projects/usage-battery",
-            "privacy": "/projects/usage-battery/privacy"
-        },
         "pixero": {
             "title": "Censor & Blur Faces: Pixero",
             "kind": "own",
