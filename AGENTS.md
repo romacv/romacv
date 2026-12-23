@@ -18,7 +18,7 @@ App sessions edit only their own repo; site, map and deploy changes come here by
 
 ## UI automation
 
-In every repo of the map, sessions drive simulators, devices and chrome-devtools checks without asking (owner, 2026-09-24). Other projects keep the global rule.
+Builds, simulators, devices and browser checks run only when he asks, as in the global rule.
 
 ## Docs
 
