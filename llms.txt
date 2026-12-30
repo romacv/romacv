@@ -33,7 +33,7 @@
 - [All projects](https://www.resrom.com/projects)
 
 ## Blog
-- [Blog](https://www.resrom.com/blog): articles on iOS, macOS and agentic AI development (English), including [Claude Code with an Xcode project](https://www.resrom.com/blog/how-to-use-claude-code-with-xcode-project), [AI code review for Swift pull requests](https://www.resrom.com/blog/ai-code-review-swift-pull-requests-github-actions) and [the Foundation Models framework in an iOS app](https://www.resrom.com/blog/how-to-use-foundation-models-framework-ios-app)
+- [Blog](https://www.resrom.com/blog): articles on iOS, macOS and agentic AI development (English), including [Claude Code with an Xcode project](https://www.resrom.com/blog/how-to-use-claude-code-with-xcode-project), [AI code review for Swift pull requests](https://www.resrom.com/blog/ai-code-review-swift-pull-requests-github-actions), [the best screenshot app for Mac, iPhone and iPad](https://www.resrom.com/blog/best-screenshot-app-mac-iphone-ipad) and [the Foundation Models framework in an iOS app](https://www.resrom.com/blog/how-to-use-foundation-models-framework-ios-app)
 - [RSS](https://www.resrom.com/blog/feed.xml)
 - [Blog llms.txt](https://www.resrom.com/blog/llms.txt): every post with its summary
 
