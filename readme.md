@@ -1,5 +1,5 @@
 ```
-Senior iOS/macOS & Agentic AI Engineer. Actively looking for a full-time role, remote worldwide.
+Senior iOS/macOS & Agentic AI Engineer. Open to new roles and opportunities, full-time or contract, remote worldwide.
 
 Native apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI.
 AI features in iOS and macOS apps, custom Claude Code agents, agent harnesses and MCP servers.

@@ -116,10 +116,10 @@ def lang_switch(lang, en_url, ru_url):
 
 def footer(lang, en_url, ru_url):
     if lang == "ru":
-        links = '<a href="/blog" class="footer-link">Блог</a> · <a href="/ru/hire" class="footer-link">Нанять</a>'
+        links = '<a href="/blog" class="footer-link">Блог</a> · <a href="/ru/hire" class="footer-link">Связаться</a>'
         names = "Роман Ресенчук · Roman Resenchuk"
     else:
-        links = '<a href="/blog" class="footer-link">Blog</a> · <a href="/hire" class="footer-link">Hire me</a>'
+        links = '<a href="/blog" class="footer-link">Blog</a> · <a href="/hire" class="footer-link">Work with me</a>'
         names = "Roman Resenchuk · Роман Ресенчук"
     return f"{links} · {lang_switch(lang, en_url, ru_url)}<br>{names}"
 
@@ -175,17 +175,17 @@ PAGES = []
 # ---------- EN: /hire ----------
 p = "/hire"
 faq = [
-    ("Are you available for hire?", "Yes. I am actively looking for a full-time role as a Senior iOS/macOS &amp; Agentic AI Engineer, remote worldwide."),
+    ("Are you available for hire?", "Yes. I am open to new roles and opportunities as a Senior iOS/macOS &amp; Agentic AI Engineer, full-time or contract, remote worldwide."),
     ("Which Apple frameworks do you work with?", "Swift, SwiftUI, UIKit, AppKit, Swift Concurrency, Core Data, CloudKit, StoreKit 2, Vision, Foundation Models, WidgetKit, HealthKit and ScreenCaptureKit."),
     ("Do you build MCP servers and Claude Code agents?", "Yes. I build remote MCP servers with OAuth on Cloudflare Workers, custom Claude Code agents and agent harnesses with rules, skills, subagents and hooks."),
     ("Where are you located?", "I am a digital nomad: I work remotely and am open to teams anywhere in the world."),
 ]
-desc = "Roman Resenchuk, Senior iOS/macOS & Agentic AI Engineer: native Swift and SwiftUI apps, AI features, Claude Code agents and MCP servers. Actively looking for a full-time role, remote worldwide."
+desc = "Roman Resenchuk, Senior iOS/macOS & Agentic AI Engineer: native Swift and SwiftUI apps, AI features, Claude Code agents and MCP servers. Open to new roles and opportunities, full-time or contract, remote worldwide."
 PAGES.append(dict(
     file="hire.html", lang="en", path=p, alt_path="/ru/hire",
     title="Senior iOS/macOS &amp; Agentic AI Engineer for Hire | Roman Resenchuk", desc=desc.replace("&", "&amp;"),
-    h1="Senior iOS/macOS &amp; Agentic AI Engineer for a full-time remote role",
-    sub="Available now for a full-time role, remote worldwide.",
+    h1="Senior iOS/macOS &amp; Agentic AI Engineer, remote worldwide",
+    sub="Open to new roles and opportunities, full-time or contract, remote worldwide.",
     body=f"""                <p>I am Roman Resenchuk. I have been building native apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI, and I build the tooling that lets a team work with coding agents every day.</p>
                 <h2 id="apple">iOS and macOS apps</h2>
                 <ul>
@@ -211,7 +211,7 @@ PAGES.append(dict(
                     <li>efficiency and compliance</li>
                 </ul>
 {faq_html(faq, "FAQ")}
-                <h2>Hire me</h2>
+                <h2>Work with me</h2>
 {CONTACT_EN}""",
     graph=[webpage(p, "Senior iOS/macOS & Agentic AI Engineer for Hire", "en", desc),
            service(p, "service-apple", "iOS and macOS app development", "iOS developer, macOS developer",
@@ -224,17 +224,17 @@ PAGES.append(dict(
 # ---------- RU: /ru/hire ----------
 p = "/ru/hire"
 faq = [
-    ("Вы сейчас ищете работу?", "Да. Я в активном поиске работы на позицию Senior iOS/macOS &amp; Agentic AI Engineer: полная занятость, только удалённо, по всему миру."),
+    ("Вы открыты к новым предложениям?", "Да. Открыт к новым ролям и проектам как Senior iOS/macOS &amp; Agentic AI Engineer: полная занятость или контракт, удалённо, по всему миру."),
     ("С какими технологиями Apple вы работаете?", "Swift, SwiftUI, UIKit, AppKit, Swift Concurrency, Core Data, CloudKit, StoreKit 2, Vision, Foundation Models, WidgetKit, HealthKit."),
     ("Вы делаете MCP-серверы и агентов для Claude Code?", "Да: удалённые MCP-серверы с OAuth на Cloudflare Workers, собственные агенты Claude Code и обвязку для них с правилами, скиллами, сабагентами и хуками."),
     ("Где вы находитесь?", "Я digital nomad: работаю удалённо и рассматриваю команды из любой страны."),
 ]
-desc = "Роман Ресенчук, Senior iOS/macOS & Agentic AI Engineer: приложения на Swift и SwiftUI, AI-функции, агенты Claude Code и MCP-серверы. В активном поиске работы: полная занятость, удалённо, по всему миру."
+desc = "Роман Ресенчук, Senior iOS/macOS & Agentic AI Engineer: приложения на Swift и SwiftUI, AI-функции, агенты Claude Code и MCP-серверы. Открыт к новым ролям и проектам: полная занятость или контракт, удалённо, по всему миру."
 PAGES.append(dict(
     file="ru/hire.html", lang="ru", path=p, alt_path="/hire",
     title="Senior iOS/macOS-разработчик и разработчик ИИ-агентов, удалённо | Роман Ресенчук", desc=desc.replace("&", "&amp;"),
-    h1="Senior iOS/macOS &amp; Agentic AI Engineer: ищу работу, удалённо",
-    sub="Полная занятость, только удалённо, по всему миру.",
+    h1="Senior iOS/macOS &amp; Agentic AI Engineer, удалённо по всему миру",
+    sub="Открыт к новым ролям и проектам: полная занятость или контракт, удалённо.",
     body=f"""                <p>Меня зовут Роман Ресенчук. С 2011 года делаю нативные приложения для iPhone, iPad и Mac, сейчас на Swift и SwiftUI, и инструменты, с которыми команда каждый день работает с ИИ-агентами.</p>
                 <h2 id="apple">Приложения для iOS и macOS</h2>
                 <ul>
@@ -262,7 +262,7 @@ PAGES.append(dict(
 {faq_html(faq, "Вопросы")}
                 <h2>Связаться</h2>
 {CONTACT_RU}""",
-    graph=[webpage(p, "Senior iOS/macOS & Agentic AI Engineer: ищу работу", "ru", desc), faq_ld(faq, p, "ru")],
+    graph=[webpage(p, "Senior iOS/macOS & Agentic AI Engineer: открыт к новым ролям и проектам", "ru", desc), faq_ld(faq, p, "ru")],
 ))
 
 for d in PAGES:
@@ -279,8 +279,8 @@ for d in PAGES:
 
 
 # ---------- /ru: Russian copy of the home page, same design ----------
-RU_DESC = "Роман Ресенчук (Roman Resenchuk), Senior iOS/macOS &amp; Agentic AI Engineer. В активном поиске работы: полная занятость, только удалённо, по всему миру. Платформы Apple с 2011 года: Swift, SwiftUI, AI-функции, MCP-серверы, ИИ-агенты."
-EN_DESC = "Roman Resenchuk, Senior iOS/macOS &amp; Agentic AI Engineer, actively looking for a full-time role, remote worldwide. On Apple platforms since 2011: Swift, SwiftUI, AI features, MCP servers, coding agents."
+RU_DESC = "Роман Ресенчук (Roman Resenchuk), Senior iOS/macOS &amp; Agentic AI Engineer. Открыт к новым ролям и проектам: полная занятость или контракт, удалённо, по всему миру. Платформы Apple с 2011 года: Swift, SwiftUI, AI-функции, MCP-серверы, ИИ-агенты."
+EN_DESC = "Roman Resenchuk, Senior iOS/macOS &amp; Agentic AI Engineer, open to new roles and opportunities, full-time or contract, remote worldwide. On Apple platforms since 2011: Swift, SwiftUI, AI features, MCP servers, coding agents."
 RU_TITLE = "Роман Ресенчук | Senior iOS/macOS &amp; Agentic AI Engineer"
 EN_TITLE = "Roman Resenchuk | Senior iOS/macOS &amp; Agentic AI Engineer"
 RU_HOME = [
@@ -303,11 +303,11 @@ RU_HOME = [
     ('<h2>About me</h2>', '<h2>Обо мне</h2>'),
     ('class="img-fluid" alt="Roman Resenchuk"', 'class="img-fluid" alt="Роман Ресенчук"'),
     ("""<p><strong>Senior iOS/macOS engineer and agentic AI developer.</strong> I have been building native
-                            apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI. I am actively looking for a
-                            full-time role, remote worldwide only.</p>""",
+                            apps for iPhone, iPad and Mac since 2011, today in Swift and SwiftUI. I am open to new roles and
+                            opportunities, full-time or contract, remote worldwide.</p>""",
      """<p><strong>Senior iOS/macOS-инженер и разработчик ИИ-агентов.</strong> С 2011 года делаю нативные
-                            приложения для iPhone, iPad и Mac, сейчас на Swift и SwiftUI. Я в активном поиске работы:
-                            полная занятость, только удалённо, по всему миру.</p>"""),
+                            приложения для iPhone, iPad и Mac, сейчас на Swift и SwiftUI. Открыт к новым ролям
+                            и проектам: полная занятость или контракт, удалённо, по всему миру.</p>"""),
     ("""<p>Lately I have focused on AI features and agentic development. I build AI features into iOS and
                             macOS apps, and agent tooling: custom Claude Code agents, harnesses and MCP servers. Ahead of the
                             iOS 26 and macOS 26 launch I did large Liquid Glass refactors of iOS and macOS apps. I have
@@ -326,7 +326,7 @@ RU_HOME = [
      """<p>Раньше руководил iOS-командами до 7 человек, перевёл большое приложение на SwiftUI с MVVM+C и
                             фиче-модулями, настроил CI/CD и выпустил 100+ iOS-приложений. Ещё выпускаю свои приложения,
                             например CloudShots и Better Monitor, от дизайна до App Store.</p>"""),
-    ('<a href="#contact" class="viewall">Hire me</a>', '<a href="#contact" class="viewall">Нанять</a>'),
+    ('<a href="#contact" class="viewall">Work with me</a>', '<a href="#contact" class="viewall">Связаться</a>'),
     ('<h2>What I build</h2>', '<h2>Что я делаю</h2>'),
     ("""<p>My main expertise is native iOS and macOS development: apps for iPhone, iPad, Mac and Apple
                     Watch, from concept to App Store release, with AI features. I also build the rest of a product: Android apps, web frontends,
@@ -366,11 +366,11 @@ RU_HOME = [
     ('<span>AI agents</span>', '<span>ИИ-агенты</span>'),
     ('<span>Local LLMs</span>', '<span>Локальные LLM</span>'),
     ('<h2 style="text-align: center;">CONTACT ME</h2>', '<h2 style="text-align: center;">КОНТАКТЫ</h2>'),
-    ('<p>I am open to work and looking for:</p>', '<p>Открыт к работе и ищу:</p>'),
-    ('<li>· A Senior iOS/macOS &amp; Agentic AI Engineer role</li>', '<li>· Позицию Senior iOS/macOS &amp; Agentic AI Engineer</li>'),
-    ('<li>· Full-time, remote worldwide</li>', '<li>· Полную занятость, удалённо, по всему миру</li>'),
-    ('<li>· Native apps for iPhone, iPad and Mac</li>', '<li>· Работу над нативными приложениями для iPhone, iPad и Mac</li>'),
-    ('<li>· AI features in apps, MCP and coding agents</li>', '<li>· Работу с AI-функциями в приложениях, MCP и агентами</li>'),
+    ('<p>I am open to new roles and opportunities:</p>', '<p>Открыт к новым ролям и проектам:</p>'),
+    ('<li>· A Senior iOS/macOS &amp; Agentic AI Engineer role</li>', '<li>· Позиция Senior iOS/macOS &amp; Agentic AI Engineer</li>'),
+    ('<li>· Full-time or contract, remote worldwide</li>', '<li>· Полная занятость или контракт, удалённо, по всему миру</li>'),
+    ('<li>· Native apps for iPhone, iPad and Mac</li>', '<li>· Работа над нативными приложениями для iPhone, iPad и Mac</li>'),
+    ('<li>· AI features in apps, MCP and coding agents</li>', '<li>· Работа с AI-функциями в приложениях, MCP и агентами</li>'),
     ("""<p style="text-align: center;">If your team builds for Apple platforms, let's talk.</p>""",
      """<p style="text-align: center;">Если ваша команда делает продукты для платформ Apple, давайте поговорим.</p>"""),
     ('<img src="img/envelope.svg" alt="Contact form">\n                                Contact form',
