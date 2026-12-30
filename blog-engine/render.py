@@ -30,7 +30,9 @@ def shell_from_html(source):
     css = re.search(r'<link rel="stylesheet" href="/?(css/style\.css[^"]*)"', source)
     if not header or not footer:
         raise ValueError("shell header or footer not found")
-    return Shell(header.group(0), footer.group(0), "/" + (css.group(1) if css else "css/style.css"))
+    # The article title is the only h1 of a blog page.
+    site_header = header.group(0).replace("<h1>", '<p class="site-name">').replace("</h1>", "</p>")
+    return Shell(site_header, footer.group(0), "/" + (css.group(1) if css else "css/style.css"))
 
 
 def escape(text):

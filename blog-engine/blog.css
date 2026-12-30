@@ -1,3 +1,22 @@
+header .logo a .site-name {
+  display: block;
+  margin-bottom: 0;
+  text-transform: uppercase;
+  font-size: 1.25em;
+  font-weight: 600;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  header .logo a .site-name {
+    text-align: left;
+  }
+}
+header .logo a .site-name small {
+  display: block;
+  font-size: 0.5em;
+  color: #888888;
+  text-transform: none;
+}
 .container.blog {
   max-width: 720px;
   padding-top: 40px;
